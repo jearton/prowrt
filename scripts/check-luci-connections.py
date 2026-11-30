@@ -21,6 +21,11 @@ def check(directory):
     source.mkdir(parents=True)
     inputs = dict(lock['input_sha256'])
     inputs.update({f'modules/{name}/Makefile': digest for name, digest in lock['recipe_sha256'].items()})
+    # Later navigation integration uses this same pinned-source fixture.
+    nav_spec = importlib.util.spec_from_file_location('navigation_prepare', REPO / 'scripts/prepare-luci-navigation.py')
+    navigation = importlib.util.module_from_spec(nav_spec)
+    nav_spec.loader.exec_module(navigation)
+    inputs['modules/luci-base/root/usr/share/luci/menu.d/luci-base.json'] = navigation.MENU_SHA256
     for name, digest in inputs.items():
         url = f'https://raw.githubusercontent.com/openwrt/luci/{lock["source_commit"]}/{name}'
         value = urllib.request.urlopen(url, timeout=60).read()
