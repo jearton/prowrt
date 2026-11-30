@@ -43,7 +43,7 @@ ProWrt 是基于 OpenWrt 25.12.6 x86/64 的 IPv4 路由器定制固件。使用 
 | 服务 → AdGuard Home | 可选 DNS 过滤服务，默认停用 | [AdGuard Home](https://github.com/AdguardTeam/AdGuardHome) |
 | 服务 → OpenClash | Mihomo 代理和规则分流 | [OpenClash](https://github.com/vernesong/OpenClash)、[Mihomo](https://github.com/MetaCubeX/mihomo) |
 | 服务 → DDNS-GO | 动态域名更新 | [DDNS-GO](https://github.com/jeessy2/ddns-go)、[LuCI 插件](https://github.com/sirpdboy/luci-app-ddns-go) |
-| 服务 → OAF 行为管理 | 应用识别和访问控制 | [OpenAppFilter](https://github.com/destan19/OpenAppFilter) |
+| 服务 → 应用过滤 | 应用识别和访问控制 | [OpenAppFilter](https://github.com/destan19/OpenAppFilter) |
 | VPN、网络 → 接口 | Tailscale 管理及 WireGuard 接口支持 | [Tailscale](https://github.com/tailscale/tailscale)、[LuCI Tailscale](https://github.com/jearton/luci-app-tailscale)、[WireGuard Tools](https://git.zx2c4.com/wireguard-tools/) |
 | 网络 → 负载均衡、定时限速、SQM | 多 WAN 策略、按规则限速、队列管理 | [mwan3 nftables 版本](https://github.com/dl12345/mwan3)、[Lean LuCI](https://github.com/coolsnowwolf/luci/tree/f43c53a60f11f5d635b7127c775e9c04e2be191d)、[EQoS Plus](https://github.com/sirpdboy/luci-app-eqosplus)、[SQM](https://github.com/tohojo/sqm-scripts) |
 | 服务 → 带宽监控；网络 → 网速测试、IP/MAC 绑定 | 客户端和接口计量、测速、静态邻居 | [nlbwmon](https://github.com/jow-/nlbwmon)、[vnStat 配方](https://github.com/openwrt/packages/tree/093d551675b1119a06ef224d419905e8d6b2af1a/net/vnstat2)、[网速测试 LuCI](https://github.com/muink/luci-app-netspeedtest)、[iperf3](https://github.com/esnet/iperf)、[LibreSpeed](https://github.com/librespeed/speedtest-go)、[Lean LuCI](https://github.com/coolsnowwolf/luci/tree/f43c53a60f11f5d635b7127c775e9c04e2be191d) |
@@ -58,7 +58,7 @@ ProWrt 是基于 OpenWrt 25.12.6 x86/64 的 IPv4 路由器定制固件。使用 
 
 - **FastNet 0.8.10**：首页“网络测速”直接打开内置 LuCI 页面，不再弹出安装提示；来源为 [iStoreOS app hub](https://github.com/istoreos/istoreos-app-hub/tree/ed25f14656254b63f6adee57584742a6ccbfca04/apps/fastnet)，版本与 SHA256 见 [锁文件](fastnet.lock.json)。
 - **FastNet 访问范围**：移除官方安装脚本自动创建的 WAN TCP 3200 放行规则；不删除用户已有防火墙规则。
-- **家长控制**：删除首页卡片，保留 OAF 的原生服务入口和已有配置。
+- **家长控制**：删除首页卡片，保留 OpenAppFilter 的原生服务入口和已有配置。当前源码将菜单统一为“应用过滤”，兼容旧 `/services/appfilter` 地址；此项为尚未构建发布的 `luci-app-oaf 7.0-r3` 调整，现有 `25.12.6-20261126.1` 附件保持不变，见[修改说明](docs/appfilter-menu-20261130.md)。
 - **浮动网关**：隐藏设备管理“全局设置”中的页签，不安装 floatip。
 - **限速入口**：全局设置的 IP 限速、限速设备列表及对应快捷操作统一打开现有“网络 → 定时限速（EQoS）”，不再检查 `app-meta-eqos` 是否安装；不自动启用限速。
 - **SNMP 设备发现**：保留只读设备列表、首页发现数量及已有名称缓存；随包提供可配置采集器，默认不配置交换机、不启用采集，不带任何现场地址或凭据。升级保留旧采集器，避免重复轮询。

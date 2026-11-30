@@ -1,5 +1,11 @@
 # 定制补丁索引
 
+## 应用过滤菜单与旧入口兼容（2026-11-30，未发布）
+
+- [菜单控制器](../sources/full/package/custom/luci-app-oaf/luasrc/controller/oaf.lua)：主菜单复用已有 `App Filter` → “应用过滤”翻译；旧 `/services/appfilter` 使用无标题 alias 进入原生 `/services/oaf`，不产生第二个菜单项。
+- [包修订号](../sources/full/package/custom/luci-app-oaf/Makefile)：`luci-app-oaf 7.0-r3`；[完整构建](../scripts/build-full.sh)同步严格预期版本，不修改历史 manifest、镜像或后台规则。
+- [范围、检查与回滚](../docs/appfilter-menu-20261130.md)：保留首页卡片移除策略；源码修改不代表现役设备或已发布镜像已经更新。
+
 ## nlbwmon 三层统计候选
 
 - [后台 IP 统计补丁](nlbwmon/100-ip-fallback.patch)：取消每条记录等待 MAC，增加固定容量、5 秒过期的失败缓存，保留真实 MAC 和原数据库格式。

@@ -205,6 +205,7 @@ old["px5g-mbedtls"] = "11"
 old["openssl-util"] = "3.5.9-r1"
 old["libopenssl-conf"] = "3.5.9-r1"
 old["luci-app-openclash"] = "0.48.002-r3"
+old["luci-app-oaf"] = "7.0-r3"
 for name in ("luci-base", "luci-mod-status"):
     old[name] = "26.288.56989~75a306d-r2"
 for name in ("ruby-json", "ruby-ostruct", "ruby-set", "ruby-tsort"):
