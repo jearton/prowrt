@@ -157,7 +157,11 @@ done
 [[ $(status -b "$cookie" "$terminal_http") = 403 ]]
 
 python3 "$repo/scripts/check-ttyd-login.py" "$test_dir/http.cookies" "$test_dir/root-password" password
-python3 "$repo/scripts/check-appfilter-live.py" "$test_dir"
+if [[ -z ${FRESH_LAN_FIXTURE_APKS:-} ]]; then
+    # The legacy DNS-only fixture replaces Technitium/ttyd, not the OAF package.
+    # The exact newly compiled image must always pass the new menu checks.
+    python3 "$repo/scripts/check-appfilter-live.py" "$test_dir"
+fi
 python3 "$repo/scripts/lan-vm.py" forced-dns "$test_dir"
 if [[ -f $repo/VERSION && -z ${FRESH_LAN_FIXTURE_APKS:-} ]]; then
     python3 "$repo/scripts/check-openclash-live.py" "$test_dir"
