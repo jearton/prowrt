@@ -1,0 +1,26 @@
+# 应用过滤菜单和旧地址兼容
+
+## 来源与原因
+
+用户提供的 Bleach OpenWrt [插件列表](https://openwrt.mpdn.fun/?dir=%E6%8F%92%E4%BB%B6%E5%88%97%E8%A1%A8)将“应用过滤”映射到 `luci-app-oaf`；其[来源仓库](https://github.com/bleach1991/lede)引用 [destan19/OpenAppFilter](https://github.com/destan19/OpenAppFilter)。原固件实际使用的版本和提交未验证。
+
+ProWrt 固定的 OpenAppFilter 来源为 `0814b87f57181ef238b9a21604c999e98de73cf2`，已发布包为 `luci-app-oaf 7.0-r2`。其主菜单使用 `Parental Control`，中文翻译为“OAF行为管理”；当前原生路由为 `/cgi-bin/luci/admin/services/oaf`。QuickStart 原首页“家长控制”卡片使用 `/cgi-bin/luci/admin/services/appfilter`，存在名称和地址差异。
+
+## 当前源码修改
+
+1. `sources/full/package/custom/luci-app-oaf/luasrc/controller/oaf.lua` 主菜单改用已有 `App Filter` 翻译，中文显示“应用过滤”，保留原生页面和排序位置。
+2. 在同一控制器注册无标题的 `appfilter` alias，目标为原生 `oaf` 路由；沿用 `admin/services` 的登录保护，不注册匿名接口或额外菜单项。
+3. 包修订号升为 `7.0-r3`，`scripts/build-full.sh` 的完整包清单检查同步更新。后台 `appfilter`、`kmod-oaf`、过滤规则、特征库及 UCI 配置不变。
+4. 首页家长控制卡片继续移除，既有 QuickStart 补丁不变。兼容地址只服务旧书签和旧入口，不恢复首页卡片。
+
+## 验证与发布边界
+
+本次只做菜单与路由源码调整，执行差异、现有翻译条目和构建脚本语法检查。尚未执行新 APK 构建、LuCI 运行时页面验收或完整镜像重建；既有 `25.12.6-20261126.1` Release 与下载附件不变，现役设备未被修改。
+
+用户已确认继续发布，候选版本为 `25.12.6-20261130.1`。`scripts/check-appfilter-live.py` 已接入完整镜像的隔离启动检查，验证原生页面、旧地址、单一菜单及匿名访问保护；正式发布状态以最终验收记录为准。
+
+发布前须在测试系统确认：登录后“服务 → 应用过滤”仅出现一次，当前入口和旧地址均打开原生页面，匿名访问仍要求登录；首页无家长控制卡片。通过这些检查后才能将该项记为镜像验收通过。
+
+## 回滚
+
+发布前还原上述控制器、包修订号和构建预期版本的本次差异即可。包级部署前保留原 `7.0-r2` APK、对应翻译包及配置备份；回滚恢复匹配的旧包并重新验证原菜单与登录保护。禁止整份恢复旧 `/www` 或其它 LuCI 控制器，以免覆盖连接页和进程页等已有修复。

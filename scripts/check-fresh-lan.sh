@@ -157,6 +157,7 @@ done
 [[ $(status -b "$cookie" "$terminal_http") = 403 ]]
 
 python3 "$repo/scripts/check-ttyd-login.py" "$test_dir/http.cookies" "$test_dir/root-password" password
+python3 "$repo/scripts/check-appfilter-live.py" "$test_dir"
 python3 "$repo/scripts/lan-vm.py" forced-dns "$test_dir"
 if [[ -f $repo/VERSION && -z ${FRESH_LAN_FIXTURE_APKS:-} ]]; then
     python3 "$repo/scripts/check-openclash-live.py" "$test_dir"
