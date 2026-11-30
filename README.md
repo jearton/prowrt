@@ -4,7 +4,7 @@ ProWrt 是基于 OpenWrt 25.12.6 x86/64 的 IPv4 路由器定制固件。使用 
 
 **[下载最新固件](https://github.com/jearton/prowrt/releases/latest)**：在发布页的 Assets 中下载 x86/64 UEFI 镜像和 `SHA256SUMS`，写盘前先校验。具体变更及适用范围以所选版本的发布说明为准。
 
-**验收记录**：[v25.12.6-20261126.1](https://github.com/jearton/prowrt/releases/tag/v25.12.6-20261126.1) 完整编译通过 483 包、ABI、权限和身份检查；原始镜像新盘安装与 Mac Chrome 的基础页面、5000／10000 条真实连接、RSS、排序及权限验证通过。GitHub 公开资产 API 和 GHCR 匿名完整下载校验通过，见[完整记录及测试夹具中断说明](docs/acceptance-20261127.md)。物理网口和硬件驱动仍需在目标设备验证。
+**验收记录**：[v25.12.6-20261130.1](https://github.com/jearton/prowrt/releases/tag/v25.12.6-20261130.1) 统一“应用过滤”菜单，将 Tailscale 并入“服务”并移除独立 VPN 分类，兼容旧书签。完整编译通过 483 包、ABI、权限和身份检查；同一原始镜像新盘安装、Mac Chrome 菜单与访问保护验收通过。GitHub 公开资产 API 和 GHCR 匿名完整下载校验通过，见[完整记录](docs/acceptance-20261201.md)。上一版的[连接页与 RSS 验收](docs/acceptance-20261127.md)保留，物理网口和硬件驱动仍需在目标设备验证。
 
 **升级注意**：先备份配置和数据，保留旧启动盘或镜像。升级不会覆盖已初始化的 Technitium 设置；启用 OpenClash DNS 联动后，停止 OpenClash 不会自动恢复主 DNS 的公网上游，未缓存的公网域名可能暂时无法解析。
 
@@ -58,9 +58,9 @@ ProWrt 是基于 OpenWrt 25.12.6 x86/64 的 IPv4 路由器定制固件。使用 
 
 - **FastNet 0.8.10**：首页“网络测速”直接打开内置 LuCI 页面，不再弹出安装提示；来源为 [iStoreOS app hub](https://github.com/istoreos/istoreos-app-hub/tree/ed25f14656254b63f6adee57584742a6ccbfca04/apps/fastnet)，版本与 SHA256 见 [锁文件](fastnet.lock.json)。
 - **FastNet 访问范围**：移除官方安装脚本自动创建的 WAN TCP 3200 放行规则；不删除用户已有防火墙规则。
-- **家长控制**：删除首页卡片，保留 OpenAppFilter 的原生服务入口和已有配置。当前源码将菜单统一为“应用过滤”，兼容旧 `/services/appfilter` 地址；此项为尚未构建发布的 `luci-app-oaf 7.0-r3` 调整，现有 `25.12.6-20261126.1` 附件保持不变，见[修改说明](docs/appfilter-menu-20261130.md)。
+- **家长控制**：删除首页卡片，保留 OpenAppFilter 的原生服务入口和已有配置。`25.12.6-20261130.1` 起将菜单统一为“应用过滤”，兼容旧 `/services/appfilter` 地址，内置 `luci-app-oaf 7.0-r3`；历史附件保持不变，见[修改说明](docs/appfilter-menu-20261130.md)。
 - **浮动网关**：隐藏设备管理“全局设置”中的页签，不安装 floatip。
-- **Tailscale 菜单**：当前候选移至“服务 → Tailscale”，移除独立 VPN 顶级菜单，兼容旧书签；节点身份、权限和隧道设置保持原样，见[菜单调整](docs/tailscale-services-menu-20261130.md)。
+- **Tailscale 菜单**：`25.12.6-20261130.1` 起移至“服务 → Tailscale”，移除独立 VPN 顶级菜单，兼容旧书签；节点身份、权限和隧道设置保持原样，见[菜单调整](docs/tailscale-services-menu-20261130.md)。
 - **限速入口**：全局设置的 IP 限速、限速设备列表及对应快捷操作统一打开现有“网络 → 定时限速（EQoS）”，不再检查 `app-meta-eqos` 是否安装；不自动启用限速。
 - **SNMP 设备发现**：保留只读设备列表、首页发现数量及已有名称缓存；随包提供可配置采集器，默认不配置交换机、不启用采集，不带任何现场地址或凭据。升级保留旧采集器，避免重复轮询。
 - **原有测速工具**：继续保留 `luci-app-netspeedtest`。FastNet 当前界面含“5 次体验／论坛激活”提示，不承诺无限免费设备测速。

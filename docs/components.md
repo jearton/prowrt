@@ -14,7 +14,7 @@
 | 服务 → AdGuard Home | [AdGuard Home 0.107.79](https://github.com/AdguardTeam/AdGuardHome) | 可选 DNS 过滤，随镜像提供，默认停用 |
 | 服务 → OpenClash | [OpenClash 0.48.002-r3](https://github.com/vernesong/OpenClash)、[Mihomo 1.19.34](https://github.com/MetaCubeX/mihomo)、[Zashboard 3.30.0](https://github.com/Zephyruso/zashboard)、[MetaCubeXD 1.276.0](https://github.com/MetaCubeX/metacubexd) | 基于规则的代理分流；面板独立锁定；r3 增加可选 DNS 分流／主 DNS 联动及大 YAML 表单修复，见[维护说明](openclash-dns-integration-20261124.md) |
 | 服务 → DDNS-GO | [DDNS-GO 6.17.8](https://github.com/jeessy2/ddns-go) | 动态 DNS |
-| 服务 → Tailscale；网络 → 接口（WireGuard） | [LuCI Tailscale 1.2.17](https://github.com/jearton/luci-app-tailscale)、[Tailscale 1.104.7](https://github.com/tailscale/tailscale)、WireGuard | 远程接入和隧道；当前候选合并菜单，见[调整说明](tailscale-services-menu-20261130.md) |
+| 服务 → Tailscale；网络 → 接口（WireGuard） | [LuCI Tailscale 1.2.17](https://github.com/jearton/luci-app-tailscale)、[Tailscale 1.104.7](https://github.com/tailscale/tailscale)、WireGuard | 远程接入和隧道；`25.12.6-20261130.1` 起合并菜单，见[调整说明](tailscale-services-menu-20261130.md) |
 | 服务 → 应用过滤 | [OpenAppFilter](https://github.com/destan19/OpenAppFilter) | 应用识别与过滤 |
 | 网络 → 负载均衡、定时限速、SQM 队列管理 | [nftables mwan3](https://github.com/dl12345/mwan3)、EQoS/EQoS Plus、SQM | 多 WAN 策略、限速和队列管理 |
 | 服务 → 带宽监控；网络 → 网速测试、IP/MAC 绑定 | nlbwmon、vnStat2、iperf3/LibreSpeed、Arpbind | 计量、测速和静态邻居 |
@@ -22,12 +22,12 @@
 
 固件服务集中于路由、DNS、VPN、流量管理和监控。Technitium 使用原生后台和控制台；镜像不包含 Docker、Samba、WebDAV、DDNSTO、下载服务和网易云解锁。
 
-## 下一构建：首页集成
+## 已发布的首页和菜单集成
 
 - 首页网络测速／服务 → FastNet：内置 FastNet 0.8.10、共享 LuCI 认证和应用注册组件；原有“网络 → 网速测试”保留。
 - 首页家长控制卡片删除；设备管理的浮动网关页签隐藏。
-- “应用过滤”名称及旧 `/services/appfilter` 地址兼容是当前源码的 `luci-app-oaf 7.0-r3` 调整，尚未构建发布；`25.12.6-20261126.1` 使用的仍是 `7.0-r2` 和旧菜单名称，见[修改说明](appfilter-menu-20261130.md)。
+- “应用过滤”名称及旧 `/services/appfilter` 地址兼容已随 `25.12.6-20261130.1` 的 `luci-app-oaf 7.0-r3` 发布；`25.12.6-20261126.1` 仍为 `7.0-r2` 和旧菜单名称，见[修改说明](appfilter-menu-20261130.md)。
 - 限速入口接“网络 → 定时限速（EQoS）”；默认不启用限速。
 - SNMP 只读发现保留，采集目标／凭据由部署者配置，通用固件不包含现场值。
 
-此处为候选源码，历史 `.3` 镜像没有新增 FastNet；包级验收、具体版本和回滚见 [维护说明](quickstart-fastnet-20261126.md)。
+FastNet／首页调整自 `25.12.6-20261126` 起发布，菜单调整已随 `25.12.6-20261130.1` 通过新镜像验收；历史 `25.12.6-20261124.3` 镜像没有 FastNet。包级验收、具体版本和回滚见 [维护说明](quickstart-fastnet-20261126.md)。
