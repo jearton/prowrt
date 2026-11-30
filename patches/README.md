@@ -1,5 +1,11 @@
 # 定制补丁索引
 
+## Tailscale 服务菜单（2026-11-30，未发布）
+
+- [原生菜单](../sources/full/package/custom/luci-app-tailscale/root/usr/share/luci/menu.d/luci-app-tailscale.json)：五个页面归入“服务 → Tailscale”，旧路径保留无标题 alias，沿用 ACL 和配置依赖。
+- [固定基础菜单适配](../scripts/prepare-luci-navigation.py)：校验原始摘要并移除独立 VPN 分类，保留其它基础菜单及连接／进程修复；LuCI base r3、Tailscale LuCI r2。
+- [完整新镜像导航检查](../scripts/check-appfilter-live.py)验证服务入口、全部新旧子页、匿名保护与 VPN 分类隐藏。[范围和回滚](../docs/tailscale-services-menu-20261130.md)。
+
 ## 应用过滤菜单与旧入口兼容（2026-11-30，未发布）
 
 - [菜单控制器](../sources/full/package/custom/luci-app-oaf/luasrc/controller/oaf.lua)：主菜单复用已有 `App Filter` → “应用过滤”翻译；旧 `/services/appfilter` 使用无标题 alias 进入原生 `/services/oaf`，不产生第二个菜单项。

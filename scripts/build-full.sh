@@ -129,6 +129,7 @@ git -C feeds/packages apply "$patches/golang-1.27.4.patch" "$patches/ttyd-luci-s
 release=26.288.56989~75a306d
 python3 "$repo/scripts/prepare-luci-connections.py" feeds/luci
 python3 "$repo/scripts/prepare-prowrt-processes.py" feeds/luci
+python3 "$repo/scripts/prepare-luci-navigation.py" feeds/luci
 for module in applications/luci-app-filemanager; do
     sed -i "s|^include ../../luci.mk|PKG_VERSION:=$release\\nPKG_RELEASE:=1\\n\\ninclude ../../luci.mk|" "feeds/luci/$module/Makefile"
 done
@@ -206,8 +207,9 @@ old["openssl-util"] = "3.5.9-r1"
 old["libopenssl-conf"] = "3.5.9-r1"
 old["luci-app-openclash"] = "0.48.002-r3"
 old["luci-app-oaf"] = "7.0-r3"
-for name in ("luci-base", "luci-mod-status"):
-    old[name] = "26.288.56989~75a306d-r2"
+old["luci-base"] = "26.288.56989~75a306d-r3"
+old["luci-mod-status"] = "26.288.56989~75a306d-r2"
+old["luci-app-tailscale"] = "1.2.17-r2"
 for name in ("ruby-json", "ruby-ostruct", "ruby-set", "ruby-tsort"):
     old[name] = old["ruby"]
 old["adguardhome"] = "0.107.79-r2"
