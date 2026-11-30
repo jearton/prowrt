@@ -1,16 +1,16 @@
 # 定制补丁索引
 
-## Tailscale 服务菜单（2026-11-30，未发布）
+## Tailscale 服务菜单（25.12.6-20261130.1 已发布）
 
 - [原生菜单](../sources/full/package/custom/luci-app-tailscale/root/usr/share/luci/menu.d/luci-app-tailscale.json)：五个页面归入“服务 → Tailscale”，旧路径保留无标题 alias，沿用 ACL 和配置依赖。
 - [固定基础菜单适配](../scripts/prepare-luci-navigation.py)：校验原始摘要并移除独立 VPN 分类，保留其它基础菜单及连接／进程修复；LuCI base r3、Tailscale LuCI r2。
 - [完整新镜像导航检查](../scripts/check-appfilter-live.py)验证服务入口、全部新旧子页、匿名保护与 VPN 分类隐藏。[范围和回滚](../docs/tailscale-services-menu-20261130.md)。
 
-## 应用过滤菜单与旧入口兼容（2026-11-30，未发布）
+## 应用过滤菜单与旧入口兼容（25.12.6-20261130.1 已发布）
 
 - [菜单控制器](../sources/full/package/custom/luci-app-oaf/luasrc/controller/oaf.lua)：主菜单复用已有 `App Filter` → “应用过滤”翻译；旧 `/services/appfilter` 使用无标题 alias 进入原生 `/services/oaf`，不产生第二个菜单项。
 - [包修订号](../sources/full/package/custom/luci-app-oaf/Makefile)：`luci-app-oaf 7.0-r3`；[完整构建](../scripts/build-full.sh)同步严格预期版本，不修改历史 manifest、镜像或后台规则。
-- [范围、检查与回滚](../docs/appfilter-menu-20261130.md)：保留首页卡片移除策略；源码修改不代表现役设备或已发布镜像已经更新。
+- [范围、检查与回滚](../docs/appfilter-menu-20261130.md)：保留首页卡片移除策略；原始镜像新盘安装、Mac Chrome 和匿名下载验收见[记录](../docs/acceptance-20261201.md)。历史附件及现役设备未被改写。
 
 ## nlbwmon 三层统计候选
 

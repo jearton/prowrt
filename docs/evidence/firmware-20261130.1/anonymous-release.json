@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "releaseUrl": "https://github.com/jearton/prowrt/releases/tag/v25.12.6-20261130.1",
+  "transport": "public GitHub asset API without Authorization header",
+  "fullDownloads": true,
+  "authenticationUsed": false,
+  "sha256AllMatch": true,
+  "gzip": "passed",
+  "sourceRevision": "2a5a8fd33c111d86c0aa8da5908a748c4719e15d",
+  "files": [
+    {
+      "name": "build.json",
+      "size": 1029,
+      "sha256": "4095068ee3be1b0b073632aa68ed772e605fa968b878051a9a871261bcbaef04",
+      "authenticationUsed": false
+    },
+    {
+      "name": "openwrt-x86-64-generic-squashfs-combined-efi.img.gz",
+      "size": 190705840,
+      "sha256": "993453893449d30bd1aefcb20704964f1e6814b37ddeb116721c6b2285322350",
+      "authenticationUsed": false
+    },
+    {
+      "name": "openwrt-x86-64-generic.manifest",
+      "size": 13728,
+      "sha256": "2b411d906f7113c4404c364713244bfb030145252c00410eb7e2b43c091a9d4c",
+      "authenticationUsed": false
+    },
+    {
+      "name": "SHA256SUMS",
+      "size": 293,
+      "sha256": "ab7cc8fb43411c1af9715ea18fabc160821376b9fdaf712aa4ec669aba944633",
+      "authenticationUsed": false
+    }
+  ]
+}

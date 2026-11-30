@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "nativeRoute": "admin/services/oaf",
+  "legacyRoute": "admin/services/appfilter",
+  "singleMenu": true,
+  "menuTitle": "App Filter",
+  "anonymousDenied": true,
+  "tailscaleServicesMenu": true,
+  "tailscaleAllTabsAndLegacyAliases": true,
+  "standaloneVpnMenuRemoved": true
+}

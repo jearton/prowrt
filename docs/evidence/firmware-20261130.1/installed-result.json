@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "version": "25.12.6-20261130.1",
+  "sourceRevision": "2a5a8fd33c111d86c0aa8da5908a748c4719e15d",
+  "romIdentityMatchesCiArtifact": true,
+  "ipv6Disabled": true,
+  "nativeDnsUdpTcp": "passed",
+  "defaultServices": [
+    "fastnet",
+    "netdata",
+    "ttyd",
+    "technitium"
+  ],
+  "snmpDefaultEnabled": false,
+  "automaticFastnetWanRule": false,
+  "apkOverlaysInstalled": false,
+  "applicationFilterVersion": "7.0-r3",
+  "tailscaleUiVersion": "1.2.17-r2"
+}

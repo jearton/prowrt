@@ -1,6 +1,23 @@
 # 固件发布与下载
 
-最新正式版为 [25.12.6-20261126.1](https://github.com/jearton/prowrt/releases/tag/v25.12.6-20261126.1)，于 2026-11-27 发布（北京时间）。
+最新正式版为 [25.12.6-20261130.1](https://github.com/jearton/prowrt/releases/tag/v25.12.6-20261130.1)，于 2026-12-01 发布（北京时间）。
+
+- “应用过滤”统一菜单名称并兼容旧地址；Tailscale 移至“服务”，旧书签保留，独立 VPN 分类移除。
+- 内置 `luci-app-oaf 7.0-r3`、`luci-app-tailscale 1.2.17-r2` 和 `luci-base 26.288.56989~75a306d-r3`；上一版连接页、RSS 与 Web 修复保留。
+- [完整 CI](https://github.com/jearton/prowrt/actions/runs/46450986486)、483 包精确版本、ABI、权限和身份通过；同一原始镜像新虚拟盘安装及 Mac Chrome 菜单／访问保护验收通过。
+- GitHub 四附件匿名完整下载校验通过；[GHCR 发布及空凭据完整拉取](https://github.com/jearton/prowrt/actions/runs/46464670320)的 SHA256、gzip、镜像内身份通过。
+- 源码 `2a5a8fd33c111d86c0aa8da5908a748c4719e15d`；[本轮验收、流程中断与升级边界](acceptance-20261201.md)。现场同源流量速率和逐 IP 默认固定限速仍留待下一版。
+
+```sh
+oras pull ghcr.io/jearton/prowrt:v25.12.6-20261130.1
+sha256sum -c SHA256SUMS
+```
+
+不可变引用：`ghcr.io/jearton/prowrt@sha256:10f49a35411647a314d8de53edc7c2645ea3d93edbc6e6979cc30f0796eff6bc`。[发布证据](evidence/firmware-20261130.1/publication.json)
+
+## 25.12.6-20261126.1 历史摘要
+
+上一正式版为 [25.12.6-20261126.1](https://github.com/jearton/prowrt/releases/tag/v25.12.6-20261126.1)，于 2026-11-27 发布（北京时间）。
 
 - 加入 uhttpd 异步权限检查、连接页认证 HTTP 全列表／100 行分页，以及 RSS 进程页一位小数、5 秒更新和数值排序。
 - [完整 CI](https://github.com/jearton/prowrt/actions/runs/45874343349)、原始镜像新盘安装、Mac Chrome 和 5000／10000 条真实连接验收通过，483 包精确清单及身份一致。

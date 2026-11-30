@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "originalDiskRestored": true,
+  "originalNicsRestored": true,
+  "efiColdRestoreVerifiedBeforeBoot": true,
+  "vm9000": "running",
+  "vm9001": "stopped",
+  "testNamespaceAddressRemoved": true,
+  "productionDevicesModified": false
+}

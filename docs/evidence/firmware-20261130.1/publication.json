@@ -1,0 +1,58 @@
+{
+  "version": "25.12.6-20261130.1",
+  "sourceRevision": "2a5a8fd33c111d86c0aa8da5908a748c4719e15d",
+  "releaseUrl": "https://github.com/jearton/prowrt/releases/tag/v25.12.6-20261130.1",
+  "releaseId": 463650914,
+  "publishedAt": "2026-11-30T16:40:49Z",
+  "originalCiRun": 46450986486,
+  "publisherCiRun": 46464670320,
+  "ghcrRef": "ghcr.io/jearton/prowrt:v25.12.6-20261130.1",
+  "immutableRef": "ghcr.io/jearton/prowrt@sha256:10f49a35411647a314d8de53edc7c2645ea3d93edbc6e6979cc30f0796eff6bc",
+  "files": {
+    "openwrt-x86-64-generic.manifest": {
+      "size": 13728,
+      "sha256": "2b411d906f7113c4404c364713244bfb030145252c00410eb7e2b43c091a9d4c"
+    },
+    "SHA256SUMS": {
+      "size": 293,
+      "sha256": "ab7cc8fb43411c1af9715ea18fabc160821376b9fdaf712aa4ec669aba944633"
+    },
+    "openwrt-x86-64-generic-squashfs-combined-efi.img.gz": {
+      "size": 190705840,
+      "sha256": "993453893449d30bd1aefcb20704964f1e6814b37ddeb116721c6b2285322350"
+    },
+    "build.json": {
+      "size": 1029,
+      "sha256": "4095068ee3be1b0b073632aa68ed772e605fa968b878051a9a871261bcbaef04"
+    }
+  },
+  "assets": [
+    {
+      "name": "build.json",
+      "size": 1029,
+      "digest": "sha256:4095068ee3be1b0b073632aa68ed772e605fa968b878051a9a871261bcbaef04",
+      "browser_download_url": "https://github.com/jearton/prowrt/releases/download/v25.12.6-20261130.1/build.json"
+    },
+    {
+      "name": "openwrt-x86-64-generic-squashfs-combined-efi.img.gz",
+      "size": 190705840,
+      "digest": "sha256:993453893449d30bd1aefcb20704964f1e6814b37ddeb116721c6b2285322350",
+      "browser_download_url": "https://github.com/jearton/prowrt/releases/download/v25.12.6-20261130.1/openwrt-x86-64-generic-squashfs-combined-efi.img.gz"
+    },
+    {
+      "name": "openwrt-x86-64-generic.manifest",
+      "size": 13728,
+      "digest": "sha256:2b411d906f7113c4404c364713244bfb030145252c00410eb7e2b43c091a9d4c",
+      "browser_download_url": "https://github.com/jearton/prowrt/releases/download/v25.12.6-20261130.1/openwrt-x86-64-generic.manifest"
+    },
+    {
+      "name": "SHA256SUMS",
+      "size": 293,
+      "digest": "sha256:ab7cc8fb43411c1af9715ea18fabc160821376b9fdaf712aa4ec669aba944633",
+      "browser_download_url": "https://github.com/jearton/prowrt/releases/download/v25.12.6-20261130.1/SHA256SUMS"
+    }
+  ],
+  "fullImageAcceptance": "passed",
+  "anonymousGitHubAssetApiDownloads": "passed",
+  "anonymousGhcrFullPull": "passed"
+}

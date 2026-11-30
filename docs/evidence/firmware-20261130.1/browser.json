@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "browser": "Mac Chrome",
+  "imageVersion": "25.12.6-20261130.1",
+  "freshImageWithoutApkOverlays": true,
+  "applicationFilterChineseTitle": "应用过滤",
+  "canonicalAndLegacyApplicationFilterPages": "passed",
+  "tailscaleUnderServices": true,
+  "standaloneVpnMenuAbsent": true,
+  "tailscaleSettingsInterfacePeersLog": "passed",
+  "tailscaleLegacyRoot": "passed",
+  "tailscaleRemainedDisabled": true,
+  "homepageParentalCardAbsent": true,
+  "loggedOut": true,
+  "legacyRouteRequiresLoginAfterLogout": true,
+  "filterConfigurationUnchanged": true,
+  "notes": [
+    "Tailscale disabled state shows no active interface/peers and empty log as expected.",
+    "All ten Tailscale new/legacy HTTP routes checked separately."
+  ]
+}

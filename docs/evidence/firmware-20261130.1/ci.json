@@ -1,0 +1,32 @@
+[
+  {
+    "id": 46450986486,
+    "name": "Build full firmware and publish candidate",
+    "head_sha": "2a5a8fd33c111d86c0aa8da5908a748c4719e15d",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/jearton/prowrt/actions/runs/46450986486",
+    "run_started_at": "2026-11-30T15:29:54Z",
+    "updated_at": "2026-11-30T16:32:52Z"
+  },
+  {
+    "id": 46450986226,
+    "name": "Check repository",
+    "head_sha": "2a5a8fd33c111d86c0aa8da5908a748c4719e15d",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/jearton/prowrt/actions/runs/46450986226",
+    "run_started_at": "2026-11-30T15:29:54Z",
+    "updated_at": "2026-11-30T15:30:42Z"
+  },
+  {
+    "id": 46450986307,
+    "name": "Reproduce Technitium first boot",
+    "head_sha": "2a5a8fd33c111d86c0aa8da5908a748c4719e15d",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/jearton/prowrt/actions/runs/46450986307",
+    "run_started_at": "2026-11-30T15:29:54Z",
+    "updated_at": "2026-11-30T15:33:18Z"
+  }
+]
