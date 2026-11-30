@@ -158,7 +158,7 @@ done
 
 python3 "$repo/scripts/check-ttyd-login.py" "$test_dir/http.cookies" "$test_dir/root-password" password
 if [[ -z ${FRESH_LAN_FIXTURE_APKS:-} ]]; then
-    # The legacy DNS-only fixture replaces Technitium/ttyd, not the OAF package.
+    # The legacy DNS-only fixture does not replace OAF, Tailscale or navigation.
     # The exact newly compiled image must always pass the new menu checks.
     python3 "$repo/scripts/check-appfilter-live.py" "$test_dir"
 fi

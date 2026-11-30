@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Check the native application-filter menu and authenticated legacy URL."""
+"""Check application filtering and Tailscale service navigation on the new image."""
 import argparse
 import json
 from pathlib import Path
@@ -51,10 +51,22 @@ def main():
         assert status in (401, 403) or (status == 200 and b'luci_password' in body), \
             f'Anonymous application-filter page was not login protected: {route}'
 
+    for suffix in ('', '/setting', '/interface', '/peers', '/log'):
+        for prefix in ('admin/services/tailscale', 'admin/vpn/tailscale'):
+            route = prefix + suffix
+            status, body = fetch(route)
+            assert status == 200 and b'tailscale/' in body, \
+                f'Authenticated Tailscale view failed: {route} (HTTP {status})'
+            assert b'Unhandled exception' not in body, route
+            status, body = fetch(route, authenticated=False)
+            assert status in (401, 403) or (status == 200 and b'luci_password' in body), \
+                f'Anonymous Tailscale view was not login protected: {route}'
+
     status, body = fetch('admin/menu')
     assert status == 200, 'Authenticated LuCI menu request failed'
     menu = json.loads(body)
     matches = []
+    tailscale_matches = []
 
     def visit(node, trail=()):
         if isinstance(node, dict):
@@ -63,6 +75,12 @@ def main():
                     matches.append(value)
                 if name == 'appfilter' and isinstance(value, dict):
                     assert not value.get('title'), 'Legacy URL created a duplicate menu'
+                if name == 'vpn' and isinstance(value, dict):
+                    assert not value.get('title'), 'Standalone VPN category is still visible'
+                if name == 'tailscale' and isinstance(value, dict) and value.get('title'):
+                    logical_path = tuple(part for part in trail + (name,) if part != 'children')
+                    assert logical_path[-3:] == ('admin', 'services', 'tailscale')
+                    tailscale_matches.append(value)
                 visit(value, trail + (name,))
         elif isinstance(node, list):
             for value in node:
@@ -72,9 +90,12 @@ def main():
     assert len(matches) == 1, 'Expected one native application-filter menu entry'
     # menu_json returns source titles; translation is applied by the browser.
     assert matches[0]['title'] in ('App Filter', '应用过滤'), matches[0]['title']
+    assert len(tailscale_matches) == 1 and tailscale_matches[0]['title'] == 'Tailscale'
     result = {'status': 'passed', 'nativeRoute': 'admin/services/oaf',
               'legacyRoute': 'admin/services/appfilter', 'singleMenu': True,
-              'menuTitle': matches[0]['title'], 'anonymousDenied': True}
+              'menuTitle': matches[0]['title'], 'anonymousDenied': True,
+              'tailscaleServicesMenu': True, 'tailscaleAllTabsAndLegacyAliases': True,
+              'standaloneVpnMenuRemoved': True}
     (args.directory / 'appfilter-result.json').write_text(json.dumps(result, indent=2) + '\n')
     print(json.dumps(result))
 

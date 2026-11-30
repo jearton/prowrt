@@ -92,6 +92,7 @@ jobs:
           node --check packages/prowrt-processes/processes.js
           node tests/prowrt-processes/view.cjs packages/prowrt-processes/processes.js
           python3 scripts/prepare-prowrt-processes.py "$RUNNER_TEMP/luci-connections-check/luci"
+          python3 scripts/prepare-luci-navigation.py "$RUNNER_TEMP/luci-connections-check/luci"
       - name: Check pinned uhttpd asynchronous ACL patch
         run: python3 scripts/check-uhttpd.py "$RUNNER_TEMP/uhttpd-check"
       - name: Check nlbwmon routed host fallback

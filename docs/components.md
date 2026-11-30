@@ -14,7 +14,7 @@
 | 服务 → AdGuard Home | [AdGuard Home 0.107.79](https://github.com/AdguardTeam/AdGuardHome) | 可选 DNS 过滤，随镜像提供，默认停用 |
 | 服务 → OpenClash | [OpenClash 0.48.002-r3](https://github.com/vernesong/OpenClash)、[Mihomo 1.19.34](https://github.com/MetaCubeX/mihomo)、[Zashboard 3.30.0](https://github.com/Zephyruso/zashboard)、[MetaCubeXD 1.276.0](https://github.com/MetaCubeX/metacubexd) | 基于规则的代理分流；面板独立锁定；r3 增加可选 DNS 分流／主 DNS 联动及大 YAML 表单修复，见[维护说明](openclash-dns-integration-20261124.md) |
 | 服务 → DDNS-GO | [DDNS-GO 6.17.8](https://github.com/jeessy2/ddns-go) | 动态 DNS |
-| VPN → Tailscale、WireGuard | [LuCI Tailscale 1.2.17](https://github.com/jearton/luci-app-tailscale)、[Tailscale 1.104.7](https://github.com/tailscale/tailscale)、WireGuard | 远程接入和隧道 |
+| 服务 → Tailscale；网络 → 接口（WireGuard） | [LuCI Tailscale 1.2.17](https://github.com/jearton/luci-app-tailscale)、[Tailscale 1.104.7](https://github.com/tailscale/tailscale)、WireGuard | 远程接入和隧道；当前候选合并菜单，见[调整说明](tailscale-services-menu-20261130.md) |
 | 服务 → 应用过滤 | [OpenAppFilter](https://github.com/destan19/OpenAppFilter) | 应用识别与过滤 |
 | 网络 → 负载均衡、定时限速、SQM 队列管理 | [nftables mwan3](https://github.com/dl12345/mwan3)、EQoS/EQoS Plus、SQM | 多 WAN 策略、限速和队列管理 |
 | 服务 → 带宽监控；网络 → 网速测试、IP/MAC 绑定 | nlbwmon、vnStat2、iperf3/LibreSpeed、Arpbind | 计量、测速和静态邻居 |
