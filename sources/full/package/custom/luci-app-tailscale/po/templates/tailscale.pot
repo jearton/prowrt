@@ -673,3 +673,114 @@ msgstr ""
 
 msgid "Unable to read Tailscale policy-routing status."
 msgstr ""
+
+msgid "Unable to read DNS integration status."
+msgstr ""
+
+msgid "Enabled"
+msgstr ""
+
+msgid "Disabled"
+msgstr ""
+
+msgid "Tailscale state"
+msgstr ""
+
+msgid "MagicDNS suffix"
+msgstr ""
+
+msgid "Not available"
+msgstr ""
+
+msgid "Accept DNS (saved configuration)"
+msgstr ""
+
+msgid "Accept DNS (running daemon)"
+msgstr ""
+
+msgid "For a router serving local DNS, disable Accept DNS in Global Settings after checking bootstrap resolution. Saved and running values can differ. This page never changes either value."
+msgstr ""
+
+msgid "AdGuard DNS Auto Switch is enabled. It manages AdGuard upstreams only. Disable it when migrating to Technitium, after reviewing the existing profile."
+msgstr ""
+
+msgid "DNS query failed. Check permissions and try again."
+msgstr ""
+
+msgid "Expected IPv4 address present"
+msgstr ""
+
+msgid "Expected IPv4 address missing"
+msgstr ""
+
+msgid "Query failed or timed out"
+msgstr ""
+
+msgid "Too many answers; result is incomplete"
+msgstr ""
+
+msgid "Resolver"
+msgstr ""
+
+msgid "Result"
+msgstr ""
+
+msgid "IPv4 answers"
+msgstr ""
+
+msgid "The expected IPv4 address is present in both replies. This does not verify forwarding configuration, cache misses, other names or other record types."
+msgstr ""
+
+msgid "The two query paths have not both returned the expected IPv4 address. Check the conditional zone and Tailscale DNS."
+msgstr ""
+
+msgid "Refresh status"
+msgstr ""
+
+msgid "Enter a full DNS name and one expected IPv4 address. Use ASCII or punycode labels."
+msgstr ""
+
+msgid "Querying local DNS and Tailnet DNS…"
+msgstr ""
+
+msgid "Test DNS replies"
+msgstr ""
+
+msgid "DNS Integration"
+msgstr ""
+
+msgid "Use Technitium as the client DNS entry point. Configure persistent conditional zones in its native console; this page only reads status and sends on-demand A queries."
+msgstr ""
+
+msgid "Keep local authoritative records in Technitium. Forward only the MagicDNS suffix and explicitly selected Headscale names to 100.100.100.100 using a Conditional Forwarder zone and UDP."
+msgstr ""
+
+msgid "Keep public queries on the existing OpenClash/Mihomo path when linkage is enabled. Tailscale must not replace Technitium global forwarders."
+msgstr ""
+
+msgid "Keep conditional zones when Tailscale is unavailable. Uncached internal queries may fail; do not redirect them to public DNS."
+msgstr ""
+
+msgid "Verify control-server and proxy-node names before connecting. Avoid forwarding a domain to Tailscale when Tailscale forwards that same domain back to Technitium. Test unknown and public names before forwarding a mixed public/private domain."
+msgstr ""
+
+msgid "Keep Protect Tailscale Traffic enabled when using OpenClash. Client DNS interception and DNS listener access remain firewall settings."
+msgstr ""
+
+msgid "Open Technitium settings"
+msgstr ""
+
+msgid "Existing AdGuard integration remains in Global Settings → AdGuard DNS. No DNS service, API token, conditional zone or upstream is changed by visiting this page."
+msgstr ""
+
+msgid "Compare DNS replies"
+msgstr ""
+
+msgid "Enter a known internal host and its expected IPv4 address. The fixed targets are this router’s 127.0.0.1:53 and its local Tailscale 100.100.100.100:53. Queries can populate DNS caches."
+msgstr ""
+
+msgid "DNS name"
+msgstr ""
+
+msgid "Expected IPv4 address"
+msgstr ""

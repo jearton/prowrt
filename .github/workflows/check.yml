@@ -80,6 +80,21 @@ jobs:
           export CHROME_EXECUTABLE="$(command -v google-chrome)"
           export PLAYWRIGHT_MODULE="$RUNNER_TEMP/editor-browser/node_modules/playwright"
           node scripts/check-openclash-editor.cjs
+      - name: Check read-only Tailscale DNS integration
+        run: |
+          python3 -m unittest discover -s tests -p 'test_tailscale_dns.py' -v
+          package=sources/full/package/custom/luci-app-tailscale
+          sh -n "$package/root/usr/sbin/tailscale_dns_diagnostics" "$package/root/usr/libexec/rpcd/luci.tailscale"
+          "$package/tests/tailscale_rpcd_test.sh"
+          "$package/tests/tailscale_adguard_dns_switch_test.sh"
+          "$package/tests/tailscale_init_adguard_lifecycle_test.sh"
+          (cd "$package" && node tests/setting_preflight_test.js && node tests/setting_policy_routing_test.js)
+          node --check "$package/htdocs/luci-static/resources/view/tailscale/dns.js"
+          sudo apt-get install -qy --no-install-recommends busybox gettext
+          msgfmt --check-format -o /dev/null "$package/po/zh_Hans/tailscale.po"
+          msgfmt --check-format -o /dev/null "$package/po/zh_Hant/tailscale.po"
+          sudo python3 scripts/check-tailscale-dns-native.py
+          CHROME_EXECUTABLE="$(command -v google-chrome)" PLAYWRIGHT_MODULE="$RUNNER_TEMP/editor-browser/node_modules/playwright" node scripts/check-tailscale-dns.cjs
       - name: Check authenticated HTTP conntrack transport and complete pagination
         run: |
           node --check packages/luci-connections/connections.js

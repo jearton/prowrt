@@ -1,0 +1,92 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-only
+# Read-only, on-demand diagnostics. No API credentials, config writes or polling.
+
+JQ_BIN="${JQ_BIN:-jq}"
+UCI_BIN="${UCI_BIN:-uci}"
+TAILSCALE_BIN="${TAILSCALE_BIN:-/usr/sbin/tailscale}"
+NSLOOKUP_BIN="${NSLOOKUP_BIN:-nslookup}"
+TIMEOUT_BIN="${TIMEOUT_BIN:-timeout}"
+
+invalid_request() {
+	"$JQ_BIN" -nc '{code:2,error:"invalid_dns_query"}'
+	exit 1
+}
+
+valid_domain() {
+	[ -n "$1" ] && [ "${#1}" -le 253 ] || return 1
+	case "$1" in *[!a-zA-Z0-9.-]*|.*|*..*|*.) return 1 ;; esac
+	printf '%s\n' "$1" | awk -F. '
+	NF < 2 { exit 1 }
+	{ for (i=1; i<=NF; i++)
+		if (length($i)>63 || $i !~ /^[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?$/) exit 1
+	  if ($NF ~ /^[0-9]+$/) exit 1 }
+	'
+}
+
+valid_ipv4() {
+	printf '%s\n' "$1" | awk -F. '
+	NF != 4 { exit 1 }
+	{ for (i=1; i<=4; i++)
+		if ($i !~ /^[0-9]+$/ || length($i)>3 || $i+0>255 || (length($i)>1 && substr($i,1,1)=="0")) exit 1 }
+	'
+}
+
+status() {
+	configured="$("$UCI_BIN" -q get tailscale.settings.accept_dns 2>/dev/null)"
+	[ -n "$configured" ] || configured=1
+	legacy="$("$UCI_BIN" -q get tailscale.settings.adguard_dns_switch_enabled 2>/dev/null)"
+	effective=unknown
+	# Ignore all other prefs, which can contain private node state.
+	prefs="$("$TIMEOUT_BIN" -s KILL 2 "$TAILSCALE_BIN" debug prefs 2>/dev/null)" && \
+		effective="$(printf '%s' "$prefs" | "$JQ_BIN" -r 'if (.CorpDNS | type) == "boolean" then .CorpDNS | tostring else "unknown" end' 2>/dev/null)"
+	[ -n "$effective" ] || effective=unknown
+	prefs=
+	state="$("$TIMEOUT_BIN" -s KILL 2 "$TAILSCALE_BIN" status --json 2>/dev/null)" || state='{}'
+	printf '%s' "$state" | "$JQ_BIN" -e 'type == "object"' >/dev/null 2>&1 || state='{}'
+	printf '%s' "$state" | "$JQ_BIN" -c --arg configured "$configured" --arg effective "$effective" --arg legacy "$legacy" '
+		{code:0, configured_accept_dns:$configured, effective_accept_dns:$effective,
+		 legacy_adguard_switch:($legacy == "1"),
+		 backend_state:(.BackendState // "unknown"), magic_dns_suffix:(.MagicDNSSuffix // ""),
+		 configuration_inspected:false, query_type:"A"}'
+}
+
+query() {
+	resolver="$1"
+	# Both targets are fixed locally. Request data cannot select a remote host.
+	if output="$("$TIMEOUT_BIN" -s KILL 3 "$NSLOOKUP_BIN" -type=A "$domain" "$resolver" 2>/dev/null)"; then
+		result=answered
+	else
+		result=query_failed
+	fi
+	# Skip the nameserver address and parse only answer-section IPv4 addresses.
+	answers="$(printf '%s\n' "$output" | awk '
+		/^Name:[[:space:]]/ { answer=1; next }
+		answer && /^Address([[:space:]]*[0-9]+)?:[[:space:]]/ {
+			line=$0; sub(/^[^:]*:[[:space:]]*/,"",line); split(line,words,/[[:space:]]+/)
+			ip=words[1]; n=split(ip,p,"."); valid=(n==4)
+			for (i=1;i<=n;i++) if (p[i] !~ /^[0-9]+$/ || p[i]+0>255) valid=0
+			if (valid && !seen[ip]++) print ip
+		}' | "$JQ_BIN" -Rn '[inputs | select(length>0)]')"
+	printf '%s' "$answers" | "$JQ_BIN" -c --arg state "$result" --arg expected "$expected" --arg resolver "$resolver" '
+		{resolver:$resolver,
+		 state:(if $state != "answered" then $state elif length>64 then "answer_limit" elif index($expected) != null then "expected_address_present" else "unexpected_answer" end),
+		 addresses:.[0:64],truncated:(length>64)}'
+}
+
+case "${1:-}" in
+	status)
+		status
+		;;
+	probe)
+		[ "$#" = 3 ] || invalid_request
+		domain="$2"
+		expected="$3"
+		valid_domain "$domain" && valid_ipv4 "$expected" || invalid_request
+		tailnet="$(query 100.100.100.100)" || exit 1
+		local_dns="$(query 127.0.0.1)" || exit 1
+		"$JQ_BIN" -nc --arg domain "$domain" --arg expected "$expected" --argjson tailnet "$tailnet" --argjson local_dns "$local_dns" '
+			{code:0,domain:$domain,expected_ipv4:$expected,query_type:"A",tailnet:$tailnet,local_dns:$local_dns,configuration_inspected:false}'
+		;;
+	*) invalid_request ;;
+esac

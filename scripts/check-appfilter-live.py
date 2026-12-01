@@ -51,7 +51,7 @@ def main():
         assert status in (401, 403) or (status == 200 and b'luci_password' in body), \
             f'Anonymous application-filter page was not login protected: {route}'
 
-    for suffix in ('', '/setting', '/interface', '/peers', '/log'):
+    for suffix in ('', '/setting', '/interface', '/peers', '/dns', '/log'):
         for prefix in ('admin/services/tailscale', 'admin/vpn/tailscale'):
             route = prefix + suffix
             status, body = fetch(route)

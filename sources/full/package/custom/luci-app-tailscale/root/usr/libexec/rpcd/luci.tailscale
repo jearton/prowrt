@@ -7,10 +7,11 @@ PRECHECK_BIN="${PRECHECK_BIN:-/usr/sbin/tailscale_adguard_dns_switch}"
 SECRETS_BIN="${SECRETS_BIN:-/usr/sbin/tailscale_secrets}"
 OPENCLASH_BYPASS_BIN="${OPENCLASH_BYPASS_BIN:-/usr/sbin/tailscale_openclash_bypass}"
 POLICY_ROUTING_BIN="${POLICY_ROUTING_BIN:-/usr/sbin/tailscale_policy_routing}"
+DNS_DIAGNOSTICS_BIN="${DNS_DIAGNOSTICS_BIN:-/usr/sbin/tailscale_dns_diagnostics}"
 JQ_BIN="${JQ_BIN:-jq}"
 
 print_methods() {
-	printf '%s\n' '{"secret_status":{},"openclash_bypass_status":{},"policy_routing_status":{},"adguard_preflight":{"candidate":"","api_url":"","username":"","password_set":"","password":"","default_upstreams":"","tailnet_upstreams":"","health_domain":"","expected_ips":""},"set_secrets":{"authkey_set":"","authkey":"","adguard_password_set":"","adguard_password":"","api_url":"","username":"","base_ref":""}}'
+	printf '%s\n' '{"secret_status":{},"openclash_bypass_status":{},"policy_routing_status":{},"dns_integration_status":{},"dns_integration_query":{"domain":"","expected_ipv4":""},"adguard_preflight":{"candidate":"","api_url":"","username":"","password_set":"","password":"","default_upstreams":"","tailnet_upstreams":"","health_domain":"","expected_ips":""},"set_secrets":{"authkey_set":"","authkey":"","adguard_password_set":"","adguard_password":"","api_url":"","username":"","base_ref":""}}'
 }
 
 fail_json() {
@@ -138,6 +139,26 @@ run_policy_routing_status() {
 	printf '%s\n' "$output"
 }
 
+run_dns_diagnostics() {
+	case "$1" in
+		status) output="$("$DNS_DIAGNOSTICS_BIN" status)" || fail_json "DNS status failed" ;;
+		probe)
+			request="$(cat)"
+			printf '%s' "$request" | "$JQ_BIN" -e '
+				type == "object" and (.domain | type == "string" and length>0 and length<=253)
+				and (.expected_ipv4 | type == "string" and length>0 and length<=15)
+			' >/dev/null 2>&1 || fail_json "invalid DNS query"
+			domain="$(printf '%s' "$request" | "$JQ_BIN" -r '.domain')"
+			expected="$(printf '%s' "$request" | "$JQ_BIN" -r '.expected_ipv4')"
+			# Validation and fixed resolver selection also live in the helper.
+			output="$("$DNS_DIAGNOSTICS_BIN" probe "$domain" "$expected")" || fail_json "invalid or failed DNS query"
+			;;
+	esac
+	printf '%s' "$output" | "$JQ_BIN" -se 'length == 1 and (.[0] | type == "object")' >/dev/null 2>&1 || \
+		fail_json "invalid DNS diagnostic response"
+	printf '%s\n' "$output"
+}
+
 run_set_secrets() {
 	request="$(cat)"
 	printf '%s' "$request" | "$JQ_BIN" -e '
@@ -213,6 +234,12 @@ case "${1:-}" in
 				;;
 			policy_routing_status)
 				run_policy_routing_status
+				;;
+			dns_integration_status)
+				run_dns_diagnostics status
+				;;
+			dns_integration_query)
+				run_dns_diagnostics probe
 				;;
 			adguard_preflight)
 				parse_request

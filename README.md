@@ -52,6 +52,8 @@ ProWrt 是基于 OpenWrt 25.12.6 x86/64 的 IPv4 路由器定制固件。使用 
 
 原生 DNS 菜单和部署步骤见 [Technitium 使用文档](docs/technitium.md)。实际包版本以对应构建随附的 APK 清单为准。
 
+候选源码新增 **服务 → Tailscale → DNS 集成**：引导 Technitium 使用固定条件转发，并提供本机 DNS／Tailnet DNS 的只读 A 查询比较；不改全局上游，不自动切换服务。此项尚未随完整镜像发布，见[配置、诊断与验收边界](docs/tailscale-technitium-dns-20261201.md)。
+
 ### 首页功能集成（25.12.6-20261126）
 
 以下调整已纳入本版完整镜像，并完成同镜像 CI、PVE 全新安装及 Mac Chrome 验收；**历史发布 `25.12.6-20261124.3` 不包含这些新增项**。
