@@ -91,10 +91,34 @@ def main():
     # menu_json returns source titles; translation is applied by the browser.
     assert matches[0]['title'] in ('App Filter', '应用过滤'), matches[0]['title']
     assert len(tailscale_matches) == 1 and tailscale_matches[0]['title'] == 'Tailscale'
+
+    def dns_status_rpc(authenticated):
+        session = cookies[0].split('=', 1)[1] if authenticated else '0' * 32
+        data = json.dumps({'jsonrpc': '2.0', 'id': 1, 'method': 'call',
+                           'params': [session, 'luci.tailscale', 'dns_integration_status', {}]}).encode()
+        request = urllib.request.Request(base + '/ubus', data=data,
+                                         headers={'Content-Type': 'application/json'})
+        try:
+            with browser.open(request, timeout=15) as response:
+                return response.status, json.load(response)
+        except urllib.error.HTTPError as error:
+            return error.code, {}
+
+    status, payload = dns_status_rpc(True)
+    assert status == 200 and payload.get('result', [1])[0] == 0, 'Authenticated DNS status RPC failed'
+    diagnostic = payload['result'][1]
+    assert diagnostic.get('code') == 0 and diagnostic.get('configuration_inspected') is False
+    assert set(diagnostic) == {'code', 'configured_accept_dns', 'effective_accept_dns',
+                               'legacy_adguard_switch', 'backend_state', 'magic_dns_suffix',
+                               'configuration_inspected', 'query_type'}, 'Unexpected DNS status fields'
+    status, payload = dns_status_rpc(False)
+    assert status in (401, 403) or (status == 200 and (
+        payload.get('error') or payload.get('result', [1])[0] != 0)), 'Anonymous DNS status RPC was allowed'
     result = {'status': 'passed', 'nativeRoute': 'admin/services/oaf',
               'legacyRoute': 'admin/services/appfilter', 'singleMenu': True,
               'menuTitle': matches[0]['title'], 'anonymousDenied': True,
               'tailscaleServicesMenu': True, 'tailscaleAllTabsAndLegacyAliases': True,
+              'tailscaleDnsStatusAuthenticatedOnly': True,
               'standaloneVpnMenuRemoved': True}
     (args.directory / 'appfilter-result.json').write_text(json.dumps(result, indent=2) + '\n')
     print(json.dumps(result))

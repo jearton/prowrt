@@ -85,9 +85,9 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_tailscale_dns.py' -v
           package=sources/full/package/custom/luci-app-tailscale
           sh -n "$package/root/usr/sbin/tailscale_dns_diagnostics" "$package/root/usr/libexec/rpcd/luci.tailscale"
-          "$package/tests/tailscale_rpcd_test.sh"
-          "$package/tests/tailscale_adguard_dns_switch_test.sh"
-          "$package/tests/tailscale_init_adguard_lifecycle_test.sh"
+          sh "$package/tests/tailscale_rpcd_test.sh"
+          sh "$package/tests/tailscale_adguard_dns_switch_test.sh"
+          sh "$package/tests/tailscale_init_adguard_lifecycle_test.sh"
           (cd "$package" && node tests/setting_preflight_test.js && node tests/setting_policy_routing_test.js)
           node --check "$package/htdocs/luci-static/resources/view/tailscale/dns.js"
           sudo apt-get install -qy --no-install-recommends busybox gettext
