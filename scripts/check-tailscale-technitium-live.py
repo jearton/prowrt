@@ -112,7 +112,8 @@ def main():
             assert result['local_dns']['state']=='query_failed',result
             local=probe('local.fixture.test','192.0.2.14')
             assert local['local_dns']['state']=='expected_address_present',local
-            assert baseline()==before,'Persistent configuration changed on disconnect'
+            after=baseline()
+            assert after==before,json.dumps({'before':before,'after':after})
             start();wait_for(online,'node recovery without re-enrollment')
             api('cache/flush')
             result=probe('service.internal.fixture.test','192.0.2.12')
@@ -122,7 +123,10 @@ def main():
                 'acceptDnsFalse':True,'magicDnsAndExtraRecord':True,'coldAndWarmQueries':True,'uncachedFailureWhenDisconnected':True,
                 'localZoneSurvives':True,'globalForwardersAndConditionalZoneUnchanged':True,'recoveryWithoutReEnrollment':True,'productionModified':False}))
         finally:
-            for name in reversed(created): subprocess.run(['docker','rm','-f',name],capture_output=True)
+            for name in reversed(created):
+                subprocess.run(['docker','rm','-f',name],capture_output=True,check=True)
+                assert subprocess.run(['docker','inspect',name],capture_output=True).returncode != 0
             subprocess.run(['docker','network','rm',prefix],capture_output=True)
+            assert subprocess.run(['docker','network','inspect',prefix],capture_output=True).returncode != 0
 
 if __name__=='__main__': main()

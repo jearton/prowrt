@@ -156,5 +156,6 @@ jobs:
           persist-credentials: false
       - name: Check real isolated Headscale Tailscale and Technitium
         run: |
+          set -euo pipefail
           test -c /dev/net/tun
           python3 scripts/check-tailscale-technitium-live.py | tee "$RUNNER_TEMP/tailscale-technitium-live.json"
