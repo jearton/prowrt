@@ -4,7 +4,7 @@
 import json, os, secrets, shutil, subprocess, tempfile, time, urllib.request, urllib.parse
 from pathlib import Path
 
-IMAGES = {'hs': 'ghcr.io/juanfont/headscale:0.29.8', 'ts': 'tailscale/tailscale:v1.104.7', 'dns': 'technitium/dns-server:15.6.2@sha256:1d5330f216d7e3bbe2192a73d114de61ca7c45800238e570cb22a6e86b7a892f'}
+IMAGES = {'hs': 'ghcr.io/juanfont/headscale:0.29.8@sha256:f549a444481d7ab0ad8b506a7ee43cadb00001a20fbaec34b56f8ccb136735e0', 'ts': 'tailscale/tailscale:v1.104.7@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4', 'dns': 'technitium/dns-server:15.6.2@sha256:1d5330f216d7e3bbe2192a73d114de61ca7c45800238e570cb22a6e86b7a892f'}
 ROOT = Path(__file__).resolve().parents[1]
 
 def run(*args, timeout=90):

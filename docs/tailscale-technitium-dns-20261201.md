@@ -1,6 +1,6 @@
 # Tailscale 与 Technitium 的固定条件转发
 
-本项是下一版候选源码，尚未发布到完整固件。`25.12.6-20261130.1` 原始附件保持不变。本次在内置 `luci-app-tailscale 1.2.17-r3` 增加配置引导与只读诊断；Technitium 后台、technitium-console、Tailscale 核心、服务启停脚本和 DNS 默认配置均未修改。
+本项是 `25.12.6-20261201.1` 候选源码，尚未发布到完整固件。`25.12.6-20261130.1` 原始附件保持不变。本次在内置 `luci-app-tailscale 1.2.17-r3` 增加配置引导与只读诊断；Technitium 后台、technitium-console、Tailscale 核心、服务启停脚本和 DNS 默认配置均未修改。
 
 ## 配置由谁管理
 
@@ -40,12 +40,14 @@ Tailscale 不可用时保留条件转发区域；无法由本地区域或所允�
 
 ## 验证状态
 
-已完成本地 shell／JS 语法、中文翻译目录、8 项真实 helper／RPC 测试及原有 RPC／设置页测试。新增 Linux CI 检查包括实际 BusyBox UDP 查询、匹配／错误答案／NXDOMAIN，以及隔离 Chrome 中的表单、重复请求阻断、失败恢复和只读行为。实际执行结果以后续 CI 为准。
+已完成本地 shell／JS 语法、中文翻译目录、8 项真实 helper／RPC 测试及原有 RPC／设置页测试。新增 Linux CI 检查包括实际 BusyBox UDP 查询、匹配／错误答案／NXDOMAIN，以及隔离 Chrome 中的表单、重复请求阻断、失败恢复和只读行为。[源码与隔离服务 CI](https://github.com/jearton/prowrt/actions/runs/46658672491)已执行通过。
 
-Linux 测试解析器和浏览器 RPC 均为显式夹具，不冒充真实 Headscale 验收。当前没有配置生产 Technitium、修改真实域名、登录 Tailnet 或重启生产服务。真实部署仍需选择域名，验证正确答案、未命中记录、公共名称、控制面引导解析以及断线时的行为。
+基础解析器和浏览器 RPC 是显式夹具。另已使用固定摘要的 Headscale 0.29.8、Tailscale 1.104.7、Technitium 15.6.2，注册隔离节点并实际验证：`accept-dns=false` 时 MagicDNS 与额外记录解析、冷／热缓存、断线后未缓存查询失败、本地区域继续应答、配置保持及无需重新注册的恢复。[真实服务证据](evidence/tailscale-technitium-20261201/live-services.json)。这不是生产 Headscale 配置或完整新镜像验收。当前没有配置生产 Technitium、修改真实域名、登录 Tailnet 或重启生产服务。真实部署仍需选择域名，验证正确答案、未命中记录、公共名称、控制面引导解析以及断线时的行为。
 
 ## 升级与回滚
 
-候选包升至 `luci-app-tailscale 1.2.17-r3`，严格包清单同步更新；完整镜像的菜单检查增加新旧 DNS 页面。其余包版本不变，未修改历史 manifest 或 VERSION，不对已发布镜像进行替换。
+候选包升至 `luci-app-tailscale 1.2.17-r3`，严格包清单同步更新；完整镜像的菜单检查增加新旧 DNS 页面。其余包版本不变，未修改历史 manifest；候选 VERSION 已单独更新，不对已发布镜像进行替换。
 
 本次没有配置迁移。回退至匹配的 ProWrt `1.2.17-r2` 菜单包可恢复原界面；原有 UCI、节点身份、DNS 区域和 OpenClash 联动保持。若部署者另外手工配置条件区域，应先备份对应区域，通过 Technitium 原生页面/API 按目标对象恢复，不能整份回灌旧配置覆盖并发修改。
+
+首轮真实服务 CI 的 `tee` 管道曾掩盖断言失败，已启用 `pipefail`；修正后真实失败明确将任务标红。差异证据显示只有 FWD 记录原生的 `lastUsedOn` 随查询更新，现仅排除此运行时间戳，其余字段和全局上游仍严格比较。后续恢复连接场景亦通过，测试容器和网络删除后均读回确认不存在。
