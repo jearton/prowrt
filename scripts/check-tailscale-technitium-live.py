@@ -83,11 +83,16 @@ def main():
             api('zones/create',zone='fixture.test',type='Forwarder',forwarder='100.100.100.100',protocol='Udp')
             api('zones/create',zone='local.fixture.test',type='Primary')
             api('zones/records/add',zone='local.fixture.test',domain='local.fixture.test',type='A',ipAddress='192.0.2.14')
+            def configuration(value):
+                # Native query activity updates this runtime timestamp; it is not a setting.
+                if isinstance(value,dict): return {k:configuration(v) for k,v in value.items() if k!='lastUsedOn'}
+                if isinstance(value,list): return [configuration(v) for v in value]
+                return value
             def baseline():
                 settings=api('settings/get')['response']
                 return {'forwarders':settings['forwarders'],'protocol':settings['forwarderProtocol'],
                     'zones':api('zones/list')['response']['zones'],
-                    'records':api('zones/records/get',domain='fixture.test')['response']}
+                    'records':configuration(api('zones/records/get',domain='fixture.test')['response'])}
             before=baseline()
             print('Native conditional zone configured',flush=True)
             # Invoke the unchanged product helper, using actual commands inside the node's namespace.
