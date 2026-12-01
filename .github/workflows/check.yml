@@ -80,6 +80,21 @@ jobs:
           export CHROME_EXECUTABLE="$(command -v google-chrome)"
           export PLAYWRIGHT_MODULE="$RUNNER_TEMP/editor-browser/node_modules/playwright"
           node scripts/check-openclash-editor.cjs
+      - name: Check read-only Tailscale DNS integration
+        run: |
+          python3 -m unittest discover -s tests -p 'test_tailscale_dns.py' -v
+          package=sources/full/package/custom/luci-app-tailscale
+          sh -n "$package/root/usr/sbin/tailscale_dns_diagnostics" "$package/root/usr/libexec/rpcd/luci.tailscale"
+          sh "$package/tests/tailscale_rpcd_test.sh"
+          sh "$package/tests/tailscale_adguard_dns_switch_test.sh"
+          sh "$package/tests/tailscale_init_adguard_lifecycle_test.sh"
+          (cd "$package" && node tests/setting_preflight_test.js && node tests/setting_policy_routing_test.js)
+          node --check "$package/htdocs/luci-static/resources/view/tailscale/dns.js"
+          sudo apt-get install -qy --no-install-recommends busybox gettext
+          msgfmt --check-format -o /dev/null "$package/po/zh_Hans/tailscale.po"
+          msgfmt --check-format -o /dev/null "$package/po/zh_Hant/tailscale.po"
+          sudo python3 scripts/check-tailscale-dns-native.py
+          CHROME_EXECUTABLE="$(command -v google-chrome)" PLAYWRIGHT_MODULE="$RUNNER_TEMP/editor-browser/node_modules/playwright" node scripts/check-tailscale-dns.cjs
       - name: Check authenticated HTTP conntrack transport and complete pagination
         run: |
           node --check packages/luci-connections/connections.js
@@ -131,3 +146,16 @@ jobs:
           if actual != expected:
               raise SystemExit(f"Unexpected Technitium port mappings: {actual}")
           '
+
+  live-dns:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check real isolated Headscale Tailscale and Technitium
+        run: |
+          set -euo pipefail
+          test -c /dev/net/tun
+          python3 scripts/check-tailscale-technitium-live.py | tee "$RUNNER_TEMP/tailscale-technitium-live.json"

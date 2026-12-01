@@ -1,5 +1,11 @@
 # 定制补丁索引
 
+## Tailscale / Technitium DNS 引导与只读诊断（候选，未发布）
+
+- [DNS 集成页面](../sources/full/package/custom/luci-app-tailscale/htdocs/luci-static/resources/view/tailscale/dns.js)：原生条件转发引导，显示保存／实际 DNS 接受值，按需比较两个固定本机解析器的 A 应答。
+- [只读 helper](../sources/full/package/custom/luci-app-tailscale/root/usr/sbin/tailscale_dns_diagnostics)及既有 RPC 读权限：严格输入、每条查询 3 秒、避免服务器地址误匹配；不写配置、不加常驻进程或凭据。
+- `luci-app-tailscale 1.2.17-r3` 保留原菜单兼容与 AdGuard 功能；Technitium／Console 源码、服务生命周期、DNS 上游和历史镜像不变。[配置、验证与回滚](../docs/tailscale-technitium-dns-20261201.md)。
+
 ## Tailscale 服务菜单（25.12.6-20261130.1 已发布）
 
 - [原生菜单](../sources/full/package/custom/luci-app-tailscale/root/usr/share/luci/menu.d/luci-app-tailscale.json)：五个页面归入“服务 → Tailscale”，旧路径保留无标题 alias，沿用 ACL 和配置依赖。

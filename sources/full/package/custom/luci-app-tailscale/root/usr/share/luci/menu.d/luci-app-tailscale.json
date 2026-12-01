@@ -83,5 +83,19 @@
 			"type": "alias",
 			"path": "admin/services/tailscale/log"
 		}
+	},
+	"admin/services/tailscale/dns": {
+		"title": "DNS Integration",
+		"order": 27,
+		"action": {
+			"type": "view",
+			"path": "tailscale/dns"
+		}
+	},
+	"admin/vpn/tailscale/dns": {
+		"action": {
+			"type": "alias",
+			"path": "admin/services/tailscale/dns"
+		}
 	}
 }

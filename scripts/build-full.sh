@@ -209,7 +209,7 @@ old["luci-app-openclash"] = "0.48.002-r3"
 old["luci-app-oaf"] = "7.0-r3"
 old["luci-base"] = "26.288.56989~75a306d-r3"
 old["luci-mod-status"] = "26.288.56989~75a306d-r2"
-old["luci-app-tailscale"] = "1.2.17-r2"
+old["luci-app-tailscale"] = "1.2.17-r3"
 for name in ("ruby-json", "ruby-ostruct", "ruby-set", "ruby-tsort"):
     old[name] = old["ruby"]
 old["adguardhome"] = "0.107.79-r2"

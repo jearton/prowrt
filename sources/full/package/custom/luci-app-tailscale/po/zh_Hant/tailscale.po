@@ -668,3 +668,114 @@ msgstr "已阻止，現有規則不由本應用程式管理"
 
 msgid "Unable to read Tailscale policy-routing status."
 msgstr "無法讀取 Tailscale 策略路由狀態。"
+
+msgid "Unable to read DNS integration status."
+msgstr "無法讀取 DNS 集成状態。"
+
+msgid "Enabled"
+msgstr "已開啟"
+
+msgid "Disabled"
+msgstr "已關閉"
+
+msgid "Tailscale state"
+msgstr "Tailscale 状態"
+
+msgid "MagicDNS suffix"
+msgstr "MagicDNS 域名後缀"
+
+msgid "Not available"
+msgstr "暫無"
+
+msgid "Accept DNS (saved configuration)"
+msgstr "接受 DNS（已保存配置）"
+
+msgid "Accept DNS (running daemon)"
+msgstr "接受 DNS（當前运行值）"
+
+msgid "For a router serving local DNS, disable Accept DNS in Global Settings after checking bootstrap resolution. Saved and running values can differ. This page never changes either value."
+msgstr "作為本地 DNS 服務器的路由器，應在確認連接建立前的域名解析正常後，到全局設置關閉“允许 DNS”。保存值與运行值可以不同，本頁不會修改這兩项設置。"
+
+msgid "AdGuard DNS Auto Switch is enabled. It manages AdGuard upstreams only. Disable it when migrating to Technitium, after reviewing the existing profile."
+msgstr "AdGuard DNS 自动切換已開啟，僅管理 AdGuard 上游。迁移到 Technitium 時，應先核對原配置，再關閉此功能。"
+
+msgid "DNS query failed. Check permissions and try again."
+msgstr "DNS 查詢失败，請檢查權限後重試。"
+
+msgid "Expected IPv4 address present"
+msgstr "應答包含預期 IPv4 地址"
+
+msgid "Expected IPv4 address missing"
+msgstr "應答未包含預期 IPv4 地址"
+
+msgid "Query failed or timed out"
+msgstr "查詢失败或超時"
+
+msgid "Too many answers; result is incomplete"
+msgstr "應答條目過多，结果不完整"
+
+msgid "Resolver"
+msgstr "解析器"
+
+msgid "Result"
+msgstr "结果"
+
+msgid "IPv4 answers"
+msgstr "IPv4 應答"
+
+msgid "The expected IPv4 address is present in both replies. This does not verify forwarding configuration, cache misses, other names or other record types."
+msgstr "兩條查詢應答均包含預期 IPv4 地址。本次查詢未验证轉發配置、未命中快取的行為、其他域名或其他记錄类型。"
+
+msgid "The two query paths have not both returned the expected IPv4 address. Check the conditional zone and Tailscale DNS."
+msgstr "兩條查詢路徑尚未全部返回預期 IPv4 地址，請檢查條件轉發區域及 Tailscale DNS。"
+
+msgid "Refresh status"
+msgstr "刷新状態"
+
+msgid "Enter a full DNS name and one expected IPv4 address. Use ASCII or punycode labels."
+msgstr "請輸入完整域名和一个預期 IPv4 地址，域名使用 ASCII 或 Punycode 格式。"
+
+msgid "Querying local DNS and Tailnet DNS…"
+msgstr "正在查詢本機 DNS 和 Tailnet DNS…"
+
+msgid "Test DNS replies"
+msgstr "測試 DNS 應答"
+
+msgid "DNS Integration"
+msgstr "DNS 集成"
+
+msgid "Use Technitium as the client DNS entry point. Configure persistent conditional zones in its native console; this page only reads status and sends on-demand A queries."
+msgstr "使用 Technitium 統一接收客戶端 DNS 查詢。在其原生控制台配置持久的條件轉發區域；本頁僅查看状態、按需發起 A 记錄查詢。"
+
+msgid "Keep local authoritative records in Technitium. Forward only the MagicDNS suffix and explicitly selected Headscale names to 100.100.100.100 using a Conditional Forwarder zone and UDP."
+msgstr "本地區域记錄由 Technitium 管理。僅將 MagicDNS 後缀及明確選定的 Headscale 域名，通過條件轉發區域（Conditional Forwarder）、UDP 协議轉發到 100.100.100.100。"
+
+msgid "Keep public queries on the existing OpenClash/Mihomo path when linkage is enabled. Tailscale must not replace Technitium global forwarders."
+msgstr "啟用 OpenClash 联动後，公網查詢继续走現有 Mihomo DNS 链路；Tailscale 不應改写 Technitium 全局上游。"
+
+msgid "Keep conditional zones when Tailscale is unavailable. Uncached internal queries may fail; do not redirect them to public DNS."
+msgstr "Tailscale 不可用時保留條件轉發區域。無法由快取回答的內網查詢允许失败，不改送公共 DNS。"
+
+msgid "Verify control-server and proxy-node names before connecting. Avoid forwarding a domain to Tailscale when Tailscale forwards that same domain back to Technitium. Test unknown and public names before forwarding a mixed public/private domain."
+msgstr "確認控制服務器和代理节点的域名能在連接建立前解析。避免同一域名在 Tailscale 與 Technitium 之間循環轉發；內外網混用的域需先測試未知名稱及公網名稱，再决定轉發范围。"
+
+msgid "Keep Protect Tailscale Traffic enabled when using OpenClash. Client DNS interception and DNS listener access remain firewall settings."
+msgstr "使用 OpenClash 時保持“保護 Tailscale 流量”開啟。客戶端 DNS 劫持及监听访问權限继续由防火墙管理。"
+
+msgid "Open Technitium settings"
+msgstr "打開 Technitium 設置"
+
+msgid "Existing AdGuard integration remains in Global Settings → AdGuard DNS. No DNS service, API token, conditional zone or upstream is changed by visiting this page."
+msgstr "原有 AdGuard 联动仍在“全局設置 → AdGuard DNS”。访问本頁不會修改 DNS 服務、API 令牌、條件轉發區域或上游。"
+
+msgid "Compare DNS replies"
+msgstr "比較 DNS 應答"
+
+msgid "Enter a known internal host and its expected IPv4 address. The fixed targets are this router’s 127.0.0.1:53 and its local Tailscale 100.100.100.100:53. Queries can populate DNS caches."
+msgstr "輸入已知內網主機名和預期 IPv4 地址。查詢目標固定為本路由器的 127.0.0.1:53 及其本地 Tailscale 100.100.100.100:53；查詢會按正常解析行為填充 DNS 快取。"
+
+msgid "DNS name"
+msgstr "域名"
+
+msgid "Expected IPv4 address"
+msgstr "預期 IPv4 地址"

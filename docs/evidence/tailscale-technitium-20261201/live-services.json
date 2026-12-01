@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "scope": "isolated real Headscale/Tailscale/Technitium services",
+  "images": {
+    "hs": [
+      "ghcr.io/juanfont/headscale@sha256:f549a444481d7ab0ad8b506a7ee43cadb00001a20fbaec34b56f8ccb136735e0"
+    ],
+    "ts": [
+      "tailscale/tailscale@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4"
+    ],
+    "dns": [
+      "technitium/dns-server@sha256:1d5330f216d7e3bbe2192a73d114de61ca7c45800238e570cb22a6e86b7a892f"
+    ]
+  },
+  "acceptDnsFalse": true,
+  "magicDnsAndExtraRecord": true,
+  "coldAndWarmQueries": true,
+  "uncachedFailureWhenDisconnected": true,
+  "localZoneSurvives": true,
+  "globalForwardersAndConditionalZoneUnchanged": true,
+  "recoveryWithoutReEnrollment": true,
+  "productionModified": false,
+  "ciRun": 46658672491,
+  "ciUrl": "https://github.com/jearton/prowrt/actions/runs/46658672491",
+  "sourceRevision": "9452a85"
+}

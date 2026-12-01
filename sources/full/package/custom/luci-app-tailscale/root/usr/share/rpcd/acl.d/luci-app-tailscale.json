@@ -11,7 +11,7 @@
 				"/usr/sbin/tailscale logout": [ "exec" ]
 			},
 			"ubus": {
-				"luci.tailscale": [ "secret_status", "openclash_bypass_status", "policy_routing_status" ],
+				"luci.tailscale": [ "secret_status", "openclash_bypass_status", "policy_routing_status", "dns_integration_status", "dns_integration_query" ],
 				"service": [ "list" ]
 			},
 			"uci": [ "tailscale", "tailscale_openclash", "tailscale_policy_routing" ]
