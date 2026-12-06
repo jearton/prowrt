@@ -2,6 +2,18 @@
 -- One cumulative source for list rates and totals; never scans conntrack/Mihomo.
 local M={};local ip=require 'luci.prowrt_ipv4'
 local array=function(v)return setmetatable(v or {},{__jsontype='array'})end
+function M.local_addresses()
+ local pipe=assert(io.popen('/usr/bin/timeout 2 /sbin/ip -j -4 address show 2>/dev/null'),'Unable to read local IPv4 addresses')
+ local body=pipe:read(1048577);local ok=pipe:close()
+ local rows=ok and body and #body<=1048576 and require('luci.jsonc').parse(body)
+ assert(type(rows)=='table','Local IPv4 address snapshot unavailable')
+ local addresses={}
+ for _,device in ipairs(rows)do for _,a in ipairs(device.addr_info or {})do
+  if a.family=='inet'and ip.number(a['local'])then addresses[#addresses+1]=a['local']end
+ end end
+ assert(#addresses>0,'No local IPv4 addresses available')
+ return addresses
+end
 function M.scope(c,status,local_addresses)
  local scope={nets=ip.nets(c.client_network),excluded=ip.nets(c.excluded_network),localIPs={},errors={}}
  local names=ip.list(c.interface);assert(#names<=16,'At most 16 interfaces')

@@ -9,7 +9,7 @@ define Package/prowrt-client-traffic
   SECTION:=net
   CATEGORY:=Network
   TITLE:=Shared nlbwmon client byte rates and scope settings
-  DEPENDS:=+lua +luci-lib-jsonc +luci-lib-nixio +luci-compat +luci-base +nlbwmon +coreutils-timeout
+  DEPENDS:=+lua +luci-lib-jsonc +luci-lib-nixio +luci-compat +luci-base +nlbwmon +coreutils-timeout +ip-full
   PKGARCH:=all
 endef
 

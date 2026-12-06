@@ -1,5 +1,6 @@
 #!/bin/sh
 [ "$ACTION" = ifup ] || exit 0
+[ "$(uci -q get eqos.config.enabled)" = 1 ] || exit 0
 selected=$(uci -q get eqos.config.sw_interface)
 [ -n "$selected" ] || selected=lan
 [ "$INTERFACE" = "$selected" ] || [ "$DEVICE" = "$selected" ] || exit 0

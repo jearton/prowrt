@@ -9,8 +9,7 @@ if status and status.up then device=status.l3_device or status.device else
  if not status and ip.device(selected) and fs.access('/sys/class/net/'..selected)then device=selected end
 end
 assert(ip.device(device),'Selected interface unavailable')
-local localAddresses={};local dump=util.ubus('network.interface','dump',{})or{}
-for _,s in ipairs(dump.interface or {})do for _,a in ipairs(s['ipv4-address']or{})do localAddresses[#localAddresses+1]=a.address end end
+local localAddresses=require('luci.prowrt_traffic').local_addresses()
 local rules={};u:foreach('eqos','device',function(row)rules[#rules+1]=row end)
 local p=require('luci.prowrt_eqos_policy').prepare(c,rules,device,localAddresses)
 local dir=assert(arg[1]);assert(dir:match('^/[%w%._/%-]+$'))

@@ -17,6 +17,10 @@ tr '\000' ' ' < /proc/$pid/cmdline | grep -q -- '-r 5s'
 test -e /tmp/prowrt-traffic/rates.json
 # Validate the native lifecycle on an unused scope in the isolated test LAN.
 cp /etc/config/eqos /tmp/eqos-before-client-test
+# Disabled EQoS must not remove a foreign root during a selected ifup event.
+tc qdisc add dev br-lan root handle 5e01: htb default 0
+ACTION=ifup INTERFACE=lan DEVICE=br-lan /etc/hotplug.d/iface/10-eqos
+tc qdisc show dev br-lan | grep -q '^qdisc htb 5e01: root'
 uci set eqos.config.enabled=1
 uci set eqos.config.per_ip_default=1
 uci set eqos.config.sw_interface=lan
@@ -24,6 +28,9 @@ uci set eqos.config.upload=40
 uci set eqos.config.download=50
 uci add_list eqos.config.limited_network=198.18.4.0/29
 uci commit eqos
+if /etc/init.d/eqos reload;then echo 'Conflicting root accepted' >&2;exit 1;fi
+tc qdisc show dev br-lan | grep -q '^qdisc htb 5e01: root'
+tc qdisc del dev br-lan root
 /etc/init.d/eqos reload
 tc class show dev br-lan > /tmp/eqos-classes-before
 test "$(grep -c '^class htb' /tmp/eqos-classes-before)" = 6
@@ -67,7 +74,7 @@ for route in ['admin/network/eqos_status','admin/network/prowrt_traffic_data','i
 # Real bytes: a synthetic non-private endpoint on the disposable guest, reached
 # through the isolated LAN. Existing RFC1918/local-network accounting then records
 # the test client; no WAN or physical interface is used.
-guest.run('ip addr add 198.19.255.1/32 dev lo\niperf3 -s -D -B 198.19.255.1 -p 5309 --pidfile /tmp/prowrt-traffic-iperf.pid')
+guest.run("ip addr add 198.19.255.1/32 dev lo\nlua -e \"local seen=false;for _,a in ipairs(require('luci.prowrt_traffic').local_addresses())do if a=='198.19.255.1'then seen=true end end;assert(seen)\"\niperf3 -s -D -B 198.19.255.1 -p 5309 --pidfile /tmp/prowrt-traffic-iperf.pid")
 subprocess.run(['ip','route','add','198.19.255.1/32','via','192.168.1.1'],check=True)
 try:
     transfer=subprocess.Popen(['iperf3','-c','198.19.255.1','-p','5309','--bidir','-b','10M','-t','24','-J'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
@@ -94,4 +101,4 @@ guest.run('/etc/init.d/prowrt-traffic stop')
 time.sleep(16)
 code,body=get('istore/lanctrl/speedsForDevices/');value=json.loads(body);assert code==200 and value['success']!=0 and value['accounting']['ready']is False
 guest.run('/etc/init.d/prowrt-traffic start')
-print(json.dumps({'status':'passed','freshImageDefaults':True,'nativeEqosLifecycle':True,'invalidReloadPreservedPolicy':True,'authenticatedApis':True,'anonymousDenied':True,'expiredRatesUnavailable':True,'realClientBidirectionalBytes':True,'ratesAndTotalsSameSource':True}),flush=True)
+print(json.dumps({'status':'passed','freshImageDefaults':True,'nativeEqosLifecycle':True,'disabledHotplugPreservedForeignQueue':True,'conflictingQueueRejected':True,'invalidReloadPreservedPolicy':True,'authenticatedApis':True,'anonymousDenied':True,'expiredRatesUnavailable':True,'realClientBidirectionalBytes':True,'ratesAndTotalsSameSource':True}),flush=True)

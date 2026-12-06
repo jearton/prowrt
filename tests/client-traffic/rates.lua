@@ -24,3 +24,13 @@ assert(M.buffer(8*1024*1024,'auto',2097152)==2097152)
 assert(not pcall(M.buffer,128*1024,'16777216',524288))
 assert(M.buffer(128*1024,'keep',524288)==524288)
 print('PASS: dynamic scope/local-address exclusion, aggregation, raw rates, reset/new IP, RAM buffer budgets')
+
+-- Kernel snapshot includes addresses outside netifd (e.g. Tailnet/manual aliases).
+local original=io.popen
+package.loaded['luci.jsonc']={parse=function()return {{addr_info={{family='inet',['local']='100.65.1.2'},{family='inet',['local']='198.19.255.1'},{family='inet6',['local']='::1'}}}}end}
+io.popen=function(command)assert(command:find('/sbin/ip -j -4',1,true));return{read=function()return 'fixture'end,close=function()return true end}end
+local addresses=M.local_addresses();assert(#addresses==2 and addresses[1]=='100.65.1.2')
+local extra=M.scope({client_network={'100.64.0.0/10','198.19.255.1/32'}},function()end,addresses)
+assert(not M.client('100.65.1.2',extra)and not M.client('198.19.255.1',extra)and M.client('100.65.1.3',extra))
+io.popen=original
+print('PASS: kernel local addresses excluded even outside netifd')
