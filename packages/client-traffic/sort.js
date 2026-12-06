@@ -18,6 +18,6 @@ window.prowrtDevices.trafficStatus=function(info){
  if(!location.pathname.replace(/\/$/,'').endsWith('/devicemanagement'))return;
  const table=document.querySelector('#app .custom-table-container');if(!table)return;
  let el=document.getElementById('prowrt-traffic-status');if(!el){el=document.createElement('p');el.id='prowrt-traffic-status';el.style='padding:8px 12px;color:#444';table.before(el);}
- const text=info?.ready?`原生流量统计（nlbwmon）：近 ${Math.round(info.windowSeconds)} 秒平均；合计上传 ${(info.uploadBytesPerSecond*8/1e6).toFixed(1)} Mbps、下载 ${(info.downloadBytesPerSecond*8/1e6).toFixed(1)} Mbps。仅统计选定范围且经过本机的流量，自动排除本机地址。`:'流量采样尚未就绪、已关闭或已过期，速率显示“—”；可在“网络 → 终端流量统计”配置范围。';
+ const text=info?.ready?`原生流量统计（nlbwmon）：近 ${Math.round(info.windowSeconds)} 秒平均；合计上传 ${(info.uploadBytesPerSecond*8/1e6).toFixed(1)} Mbps、下载 ${(info.downloadBytesPerSecond*8/1e6).toFixed(1)} Mbps。仅统计选定范围且经过本机的流量，自动排除本机地址。${info.scopeErrors?.length ? " 部分范围未就绪："+info.scopeErrors.join("；") : ""}`:'流量采样尚未就绪、已关闭或已过期，速率显示“—”；可在“网络 → 终端流量统计”配置范围。';
  if(el.textContent!==text)el.textContent=text;
 };
