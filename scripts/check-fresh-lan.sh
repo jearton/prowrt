@@ -161,6 +161,7 @@ if [[ -z ${FRESH_LAN_FIXTURE_APKS:-} ]]; then
     # The legacy DNS-only fixture does not replace OAF, Tailscale or navigation.
     # The exact newly compiled image must always pass the new menu checks.
     python3 "$repo/scripts/check-appfilter-live.py" "$test_dir"
+    python3 "$repo/scripts/check-client-traffic-live.py" "$test_dir"
 fi
 python3 "$repo/scripts/lan-vm.py" forced-dns "$test_dir"
 if [[ -f $repo/VERSION && -z ${FRESH_LAN_FIXTURE_APKS:-} ]]; then
