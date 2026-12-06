@@ -74,7 +74,7 @@ for route in ['admin/network/eqos_status','admin/network/prowrt_traffic_data','i
 # Real bytes: a synthetic non-private endpoint on the disposable guest, reached
 # through the isolated LAN. Existing RFC1918/local-network accounting then records
 # the test client; no WAN or physical interface is used.
-guest.run('ip addr add 198.19.255.1/32 dev lo\niperf3 -s -D -B 198.19.255.1 -p 5309 --pidfile /tmp/prowrt-traffic-iperf.pid')
+guest.run("ip addr add 198.19.255.1/32 dev lo\nlua -e \"local seen=false;for _,a in ipairs(require('luci.prowrt_traffic').local_addresses())do if a=='198.19.255.1'then seen=true end end;assert(seen)\"\niperf3 -s -D -B 198.19.255.1 -p 5309 --pidfile /tmp/prowrt-traffic-iperf.pid")
 subprocess.run(['ip','route','add','198.19.255.1/32','via','192.168.1.1'],check=True)
 try:
     transfer=subprocess.Popen(['iperf3','-c','198.19.255.1','-p','5309','--bidir','-b','10M','-t','24','-J'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)

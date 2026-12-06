@@ -10,8 +10,7 @@ while true do
  local mono=tonumber((fs.readfile('/proc/uptime') or ''):match('^([%d.]+)'))
  local good,snapshot=pcall(function()
   assert(c.enabled=='1','Sampling disabled')
-  local addresses={};local dump=util.ubus('network.interface','dump',{}) or {}
-  for _,s in ipairs(dump.interface or {})do for _,a in ipairs(s['ipv4-address'] or {})do addresses[#addresses+1]=a.address end end
+  local addresses=M.local_addresses()
   local scope=M.scope(c,function(name)return util.ubus('network.interface.'..name,'status',{})end,addresses)
   assert(#scope.nets>0,'No client scope available')
   return M.snapshot(body and #body<=2097152 and json.parse(body),mono,os.time(),scope)
