@@ -7,7 +7,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE);
  assert(line,'Missing private test session');const fields=line.replace(/^#HttpOnly_/,'').split('\t');
  const browser=await chromium.launch({executablePath:process.env.CHROME_EXECUTABLE||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
  try{
-  const context=await browser.newContext({viewport:{width:1440,height:1000}});
+  const context=await browser.newContext({locale:'zh-CN',viewport:{width:1440,height:1000}});
   await context.addCookies([{name:fields[5],value:fields[6],url:base,httpOnly:true}]);
   const page=await context.newPage();
   const unexpectedDialogs=[];
