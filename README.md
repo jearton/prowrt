@@ -4,7 +4,7 @@ ProWrt 是基于 OpenWrt 25.12.6 x86/64 的 IPv4 路由器定制固件。使用 
 
 **[下载最新固件](https://github.com/jearton/prowrt/releases/latest)**：在发布页的 Assets 中下载 x86/64 UEFI 镜像和 `SHA256SUMS`，写盘前先校验。具体变更及适用范围以所选版本的发布说明为准。
 
-**验收记录**：[v25.12.6-20261130.1](https://github.com/jearton/prowrt/releases/tag/v25.12.6-20261130.1) 统一“应用过滤”菜单，将 Tailscale 并入“服务”并移除独立 VPN 分类，兼容旧书签。完整编译通过 483 包、ABI、权限和身份检查；同一原始镜像新盘安装、Mac Chrome 菜单与访问保护验收通过。GitHub 公开资产 API 和 GHCR 匿名完整下载校验通过，见[完整记录](docs/acceptance-20261201.md)。上一版的[连接页与 RSS 验收](docs/acceptance-20261127.md)保留，物理网口和硬件驱动仍需在目标设备验证。
+**验收记录**：[v25.12.6-20261201.1](https://github.com/jearton/prowrt/releases/tag/v25.12.6-20261201.1) 已发布，新增“服务 → Tailscale → DNS 集成”的 Technitium 条件转发引导与只读诊断。483 包精确版本、ABI、权限和身份检查通过，同一完整镜像在 Linux CI 中全新 QEMU 启动并完成服务、菜单及认证检查；隔离 Chrome 和真实 Headscale／Tailscale／Technitium 测试通过。GitHub 四附件与 GHCR 匿名完整下载校验通过，见[本版验收](docs/acceptance-20261201.1.md)。物理网口和硬件驱动仍需在目标设备验证。
 
 **升级注意**：先备份配置和数据，保留旧启动盘或镜像。升级不会覆盖已初始化的 Technitium 设置；启用 OpenClash DNS 联动后，停止 OpenClash 不会自动恢复主 DNS 的公网上游，未缓存的公网域名可能暂时无法解析。
 
@@ -52,7 +52,7 @@ ProWrt 是基于 OpenWrt 25.12.6 x86/64 的 IPv4 路由器定制固件。使用 
 
 原生 DNS 菜单和部署步骤见 [Technitium 使用文档](docs/technitium.md)。实际包版本以对应构建随附的 APK 清单为准。
 
-候选源码新增 **服务 → Tailscale → DNS 集成**：引导 Technitium 使用固定条件转发，并提供本机 DNS／Tailnet DNS 的只读 A 查询比较；不改全局上游，不自动切换服务。此项尚未随完整镜像发布，见[配置、诊断与验收边界](docs/tailscale-technitium-dns-20261201.md)。
+`25.12.6-20261201.1` 新增 **服务 → Tailscale → DNS 集成**：引导 Technitium 使用固定条件转发，并提供本机 DNS／Tailnet DNS 的只读 A 查询比较；不改全局上游，不自动切换服务。此项已随完整镜像发布；具体域名仍须在原生 Console 配置，见[配置、诊断与验收边界](docs/tailscale-technitium-dns-20261201.md)。
 
 ### 首页功能集成（25.12.6-20261126）
 

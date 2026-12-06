@@ -22,6 +22,8 @@
 
 固件服务集中于路由、DNS、VPN、流量管理和监控。Technitium 使用原生后台和控制台；镜像不包含 Docker、Samba、WebDAV、DDNSTO、下载服务和网易云解锁。
 
+`25.12.6-20261201.1` 内置 Tailscale LuCI `1.2.17-r3`，增加“DNS 集成”的 Technitium 原生条件转发引导与只读诊断；具体域名由管理员配置，不自动重写全局上游，见[使用与验证](tailscale-technitium-dns-20261201.md)。
+
 ## 已发布的首页和菜单集成
 
 - 首页网络测速／服务 → FastNet：内置 FastNet 0.8.10、共享 LuCI 认证和应用注册组件；原有“网络 → 网速测试”保留。

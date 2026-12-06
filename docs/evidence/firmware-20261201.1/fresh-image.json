@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "environment": "Fresh QEMU VM on Linux GitHub Actions runner",
+  "buildRun": 46659750259,
+  "sourceRevision": "29ad4f97407c759aa58fffa5e30bcf81c66b5dd4",
+  "evidence": [
+    "2026-12-01T14:41:45.7624888Z Packed rootfs public paths are accessible; shadow remains private",
+    "2026-12-01T14:41:45.8013147Z Verified firmware version, source commit and locked inputs",
+    "2026-12-01T14:41:45.8327084Z Verified all 483 package versions",
+    "2026-12-01T14:43:12.6695026Z The guest kernel has IPv6 disabled and no IPv6 interface addresses.",
+    "2026-12-01T14:43:13.6719548Z Booted image reports expected ProWrt identity, compatible OpenClash marker and APK version pin",
+    "2026-12-01T14:43:22.0763881Z Fresh native API defaults: DNSSEC off, two parallel certificate-verified DoT upstreams.",
+    "2026-12-01T14:43:22.2825996Z Fresh image includes running FastNet, updated QuickStart and dormant SNMP discovery; no automatic WAN allowance",
+    "2026-12-01T14:43:23.4140050Z Verified firmware version, source commit and locked inputs",
+    "2026-12-01T14:43:24.5116407Z Each terminal requires a system login; authenticated root commands and LuCI/Origin denials passed",
+    "2026-12-01T14:43:29.2187692Z {\"status\": \"passed\", \"nativeRoute\": \"admin/services/oaf\", \"legacyRoute\": \"admin/services/appfilter\", \"singleMenu\": true, \"menuTitle\": \"App Filter\", \"anonymousDenied\": true, \"tailscaleServicesMenu\": true, \"tailscaleAllTabsAndLegacyAliases\": true, \"tailscaleDnsStatusAuthenticatedOnly\": true, \"standaloneVpnMenuRemoved\": true}",
+    "2026-12-01T14:44:07.4463743Z Forced UDP/TCP DNS increments firewall counters and preserves the original client IP; disabling, upgrade preservation and re-enabling work.",
+    "2026-12-01T14:44:21.9621188Z Native LuCI saved and applied 243271 bytes; readonly comparison renders and the new REJECT rule matched",
+    "2026-12-01T14:44:38.1380657Z Redir-Host DNS preset and native Technitium linkage passed; stopping retained the fixed upstream and local answers",
+    "2026-12-01T14:44:41.7980154Z Fresh isolated IPv4 boot verified LuCI, Netdata, authorized ttyd, and the Technitium console and DNS on UDP/TCP"
+  ],
+  "boundaries": [
+    "No production device modified",
+    "No manual PVE or Mac browser installation of this image in this round",
+    "Browser fixture and real Headscale/Tailscale/Technitium tests are separate from full-image QEMU acceptance"
+  ]
+}
