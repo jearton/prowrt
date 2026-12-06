@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "environment": "Fresh QEMU VM and headless Chrome on Linux CI; original full image",
+  "buildRun": 47642374283,
+  "sourceRevision": "158346e20fe884ae28000f34776d6c1e40646978",
+  "evidence": [
+    "build\tCompile the complete x86/64 image\t2026-12-06T12:30:59.1566602Z Packed rootfs public paths are accessible; shadow remains private",
+    "build\tCompile the complete x86/64 image\t2026-12-06T12:30:59.2102563Z Verified firmware version, source commit and locked inputs",
+    "build\tCompile the complete x86/64 image\t2026-12-06T12:30:59.2515847Z Verified all 484 package versions",
+    "build\tBoot the new image and check LAN services\t2026-12-06T12:32:40.3415001Z The guest kernel has IPv6 disabled and no IPv6 interface addresses.",
+    "build\tBoot the new image and check LAN services\t2026-12-06T12:32:41.7168840Z Booted image reports expected ProWrt identity, compatible OpenClash marker and APK version pin",
+    "build\tBoot the new image and check LAN services\t2026-12-06T12:32:50.2116630Z Fresh native API defaults: DNSSEC off, two parallel certificate-verified DoT upstreams.",
+    "build\tBoot the new image and check LAN services\t2026-12-06T12:32:50.4634278Z Fresh image includes running FastNet, updated QuickStart and dormant SNMP discovery; no automatic WAN allowance",
+    "build\tBoot the new image and check LAN services\t2026-12-06T12:32:51.8091428Z Verified firmware version, source commit and locked inputs",
+    "build\tBoot the new image and check LAN services\t2026-12-06T12:32:53.0639274Z Each terminal requires a system login; authenticated root commands and LuCI/Origin denials passed",
+    "build\tBoot the new image and check LAN services\t2026-12-06T12:32:57.8153180Z {\"status\": \"passed\", \"nativeRoute\": \"admin/services/oaf\", \"legacyRoute\": \"admin/services/appfilter\", \"singleMenu\": true, \"menuTitle\": \"App Filter\", \"anonymousDenied\": true, \"tailscaleServicesMenu\": true, \"tailscaleAllTabsAndLegacyAliases\": true, \"tailscaleDnsStatusAuthenticatedOnly\": true, \"standaloneVpnMenuRemoved\": true}",
+    "build\tBoot the new image and check LAN services\t2026-12-06T12:33:39.1341929Z {\"status\": \"passed\", \"freshImageDefaults\": true, \"nativeEqosLifecycle\": true, \"disabledHotplugPreservedForeignQueue\": true, \"conflictingQueueRejected\": true, \"invalidReloadPreservedPolicy\": true, \"authenticatedApis\": true, \"anonymousDenied\": true, \"expiredRatesUnavailable\": true, \"realClientBidirectionalBytes\": true, \"ratesAndTotalsSameSource\": true}",
+    "build\tBoot the new image and check LAN services\t2026-12-06T12:33:48.9066026Z {\"status\":\"passed\",\"installedNativeForms\":true,\"conditionalFields\":true,\"homeCount\":true,\"deviceListSortButtons\":true,\"configurationUnchanged\":true}",
+    "build\tBoot the new image and check LAN services\t2026-12-06T12:34:12.4682856Z Forced UDP/TCP DNS increments firewall counters and preserves the original client IP; disabling, upgrade preservation and re-enabling work.",
+    "build\tBoot the new image and check LAN services\t2026-12-06T12:34:26.6044171Z Native LuCI saved and applied 243271 bytes; readonly comparison renders and the new REJECT rule matched",
+    "build\tBoot the new image and check LAN services\t2026-12-06T12:34:44.2299622Z Redir-Host DNS preset and native Technitium linkage passed; stopping retained the fixed upstream and local answers",
+    "build\tBoot the new image and check LAN services\t2026-12-06T12:34:47.8812953Z Fresh isolated IPv4 boot verified LuCI, Netdata, authorized ttyd, and the Technitium console and DNS on UDP/TCP"
+  ],
+  "boundaries": [
+    "No production device modified",
+    "No PVE installation or physical hardware acceptance in this round",
+    "Native TC throughput test runs separately in Linux network namespaces"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "authentication": "Anonymous registry pull token; no account credentials",
+  "immutableRef": "ghcr.io/jearton/prowrt@sha256:14e394d1c355c6fc726dc73a3fd1d26881ac41ea1ea94204761a38d5ae35a8d7",
+  "manifest": {
+    "schemaVersion": 2,
+    "mediaType": "application/vnd.oci.image.manifest.v1+json",
+    "artifactType": "application/vnd.openwrt.firmware.v1",
+    "config": {
+      "mediaType": "application/vnd.oci.empty.v1+json",
+      "digest": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "size": 2,
+      "data": "e30="
+    },
+    "layers": [
+      {
+        "mediaType": "application/gzip",
+        "digest": "sha256:94c391d803d9668dc277ffa07e36e02a0c9de6d4cd1b373b0368b22ebac2f577",
+        "size": 190754431,
+        "annotations": {
+          "org.opencontainers.image.title": "openwrt-x86-64-generic-squashfs-combined-efi.img.gz"
+        }
+      },
+      {
+        "mediaType": "text/plain",
+        "digest": "sha256:bac36b0d81afe73bb3ccd9aa1bc3eace303225f515f088a2285b3ee9200551ac",
+        "size": 13768,
+        "annotations": {
+          "org.opencontainers.image.title": "openwrt-x86-64-generic.manifest"
+        }
+      },
+      {
+        "mediaType": "application/json",
+        "digest": "sha256:aecd2385e869f1d7896bb82af597625a690090d852123ceb21d0fe0580a0c966",
+        "size": 1029,
+        "annotations": {
+          "org.opencontainers.image.title": "build.json"
+        }
+      },
+      {
+        "mediaType": "text/plain",
+        "digest": "sha256:827456d3e11b69363e8ec7f452ce88ba39f2931a39e2b9667250a3e198d2b726",
+        "size": 293,
+        "annotations": {
+          "org.opencontainers.image.title": "SHA256SUMS"
+        }
+      }
+    ],
+    "annotations": {
+      "org.opencontainers.image.created": "2026-12-06T12:38:53Z",
+      "org.opencontainers.image.description": "ProWrt x86/64 squashfs UEFI firmware and APK manifest",
+      "org.opencontainers.image.revision": "158346e20fe884ae28000f34776d6c1e40646978",
+      "org.opencontainers.image.source": "https://github.com/jearton/prowrt",
+      "org.opencontainers.image.version": "v25.12.6-20261206.1"
+    }
+  }
+}

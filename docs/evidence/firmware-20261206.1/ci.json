@@ -1,0 +1,166 @@
+{
+  "status": "passed",
+  "sourceRevision": "158346e20fe884ae28000f34776d6c1e40646978",
+  "buildRun": 47642374283,
+  "job": {
+    "id": 146059437555,
+    "name": "build",
+    "head_sha": "158346e20fe884ae28000f34776d6c1e40646978",
+    "conclusion": "success",
+    "html_url": "https://github.com/jearton/prowrt/actions/runs/47642374283/job/146059437555",
+    "started_at": "2026-12-06T11:10:32Z",
+    "completed_at": "2026-12-06T12:35:33Z",
+    "steps": [
+      {
+        "name": "Set up job",
+        "conclusion": "success",
+        "started_at": "2026-12-06T11:10:33Z",
+        "completed_at": "2026-12-06T11:10:34Z"
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "conclusion": "success",
+        "started_at": "2026-12-06T11:10:34Z",
+        "completed_at": "2026-12-06T11:10:35Z"
+      },
+      {
+        "name": "Set disposable build and persistent-cache paths",
+        "conclusion": "success",
+        "started_at": "2026-12-06T11:10:35Z",
+        "completed_at": "2026-12-06T11:10:36Z"
+      },
+      {
+        "name": "Prepare the Linux build host",
+        "conclusion": "success",
+        "started_at": "2026-12-06T11:10:36Z",
+        "completed_at": "2026-12-06T11:11:44Z"
+      },
+      {
+        "name": "Identify compatible cache inputs",
+        "conclusion": "success",
+        "started_at": "2026-12-06T11:11:44Z",
+        "completed_at": "2026-12-06T11:11:44Z"
+      },
+      {
+        "name": "Restore verified download inputs",
+        "conclusion": "success",
+        "started_at": "2026-12-06T11:11:44Z",
+        "completed_at": "2026-12-06T11:11:56Z"
+      },
+      {
+        "name": "Restore compatible compiler cache",
+        "conclusion": "success",
+        "started_at": "2026-12-06T11:11:56Z",
+        "completed_at": "2026-12-06T11:12:03Z"
+      },
+      {
+        "name": "Compile the complete x86/64 image",
+        "conclusion": "success",
+        "started_at": "2026-12-06T11:12:03Z",
+        "completed_at": "2026-12-06T12:30:59Z"
+      },
+      {
+        "name": "Bound reusable caches",
+        "conclusion": "success",
+        "started_at": "2026-12-06T12:30:59Z",
+        "completed_at": "2026-12-06T12:31:03Z"
+      },
+      {
+        "name": "Save downloads for future builds",
+        "conclusion": "success",
+        "started_at": "2026-12-06T12:31:03Z",
+        "completed_at": "2026-12-06T12:31:18Z"
+      },
+      {
+        "name": "Save compiler cache for future builds",
+        "conclusion": "success",
+        "started_at": "2026-12-06T12:31:18Z",
+        "completed_at": "2026-12-06T12:31:38Z"
+      },
+      {
+        "name": "Preserve the compiled image before acceptance",
+        "conclusion": "success",
+        "started_at": "2026-12-06T12:31:38Z",
+        "completed_at": "2026-12-06T12:31:40Z"
+      },
+      {
+        "name": "Boot the new image and check LAN services",
+        "conclusion": "success",
+        "started_at": "2026-12-06T12:31:40Z",
+        "completed_at": "2026-12-06T12:34:48Z"
+      },
+      {
+        "name": "Preserve complete compiler diagnostics",
+        "conclusion": "success",
+        "started_at": "2026-12-06T12:34:48Z",
+        "completed_at": "2026-12-06T12:34:48Z"
+      },
+      {
+        "name": "Preserve build timings and cache statistics",
+        "conclusion": "success",
+        "started_at": "2026-12-06T12:34:48Z",
+        "completed_at": "2026-12-06T12:34:49Z"
+      },
+      {
+        "name": "Summarize build timings",
+        "conclusion": "success",
+        "started_at": "2026-12-06T12:34:49Z",
+        "completed_at": "2026-12-06T12:34:49Z"
+      },
+      {
+        "name": "Run oras-project/setup-oras@22ce207df3b08e061f537244349aac6ae1d214f6",
+        "conclusion": "success",
+        "started_at": "2026-12-06T12:34:49Z",
+        "completed_at": "2026-12-06T12:34:49Z"
+      },
+      {
+        "name": "Publish and verify candidate",
+        "conclusion": "success",
+        "started_at": "2026-12-06T12:34:49Z",
+        "completed_at": "2026-12-06T12:34:56Z"
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "conclusion": "success",
+        "started_at": "2026-12-06T12:34:56Z",
+        "completed_at": "2026-12-06T12:34:56Z"
+      },
+      {
+        "name": "Complete job",
+        "conclusion": "success",
+        "started_at": "2026-12-06T12:34:56Z",
+        "completed_at": "2026-12-06T12:34:56Z"
+      }
+    ]
+  },
+  "repositoryAndKernelRun": 47642374239,
+  "checks": [
+    {
+      "id": 146059437185,
+      "name": "check",
+      "head_sha": "158346e20fe884ae28000f34776d6c1e40646978",
+      "conclusion": "success",
+      "html_url": "https://github.com/jearton/prowrt/actions/runs/47642374239/job/146059437185",
+      "started_at": "2026-12-06T11:10:32Z",
+      "completed_at": "2026-12-06T11:11:34Z"
+    },
+    {
+      "id": 146059437415,
+      "name": "eqos-kernel",
+      "head_sha": "158346e20fe884ae28000f34776d6c1e40646978",
+      "conclusion": "success",
+      "html_url": "https://github.com/jearton/prowrt/actions/runs/47642374239/job/146059437415",
+      "started_at": "2026-12-06T11:10:32Z",
+      "completed_at": "2026-12-06T11:11:34Z"
+    },
+    {
+      "id": 146059437439,
+      "name": "live-dns",
+      "head_sha": "158346e20fe884ae28000f34776d6c1e40646978",
+      "conclusion": "success",
+      "html_url": "https://github.com/jearton/prowrt/actions/runs/47642374239/job/146059437439",
+      "started_at": "2026-12-06T11:10:32Z",
+      "completed_at": "2026-12-06T11:11:05Z"
+    }
+  ]
+}

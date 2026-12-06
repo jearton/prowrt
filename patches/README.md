@@ -1,5 +1,13 @@
 # 定制补丁索引
 
+## 同源流量与逐 IP 默认固定限速（25.12.6-20261206.1 已发布）
+
+- [共享统计包](../sources/full/package/custom/prowrt-client-traffic)：通用接口／CIDR 范围、全部本机 IPv4 排除、单调时钟速率缓存、15 秒过期、认证只读 API 和配置页；按内存选择 nlbwmon 缓冲。
+- [EQoS 包](../sources/full/package/custom/luci-app-eqos)：默认关闭的逐 IP 固定上限、独立 HTB 类、哈希筛选、私有对端旁路；先验证再更新自有队列，拒绝覆盖其它策略，关闭状态 ifup 不操作队列。
+- [QuickStart 适配](../scripts/prepare-quickstart-devices.py)与[流量资产](../packages/client-traffic)：同源数值排序、过期清空、空列表状态、已发现数量，保留原 SNMP 发现与 FastNet；不改 Go 二进制。
+- [nlbwmon 锁与适配](nlbwmon/series.json)：r4 后台仅在既有 r3 IP 记账修复上增加 init 缓冲／间隔适配，界面仍为 r3；改用 tc-full，严格清单 484 包。
+- [完整验收](../docs/acceptance-20261206.md)、[模块路径、默认值、日志、迁移与回滚](../docs/client-traffic-eqos-20261206.md)。
+
 ## Tailscale / Technitium DNS 引导与只读诊断（25.12.6-20261201.1 已发布）
 
 - [DNS 集成页面](../sources/full/package/custom/luci-app-tailscale/htdocs/luci-static/resources/view/tailscale/dns.js)：原生条件转发引导，显示保存／实际 DNS 接受值，按需比较两个固定本机解析器的 A 应答。
@@ -22,7 +30,7 @@
 
 - [后台 IP 统计补丁](nlbwmon/100-ip-fallback.patch)：取消每条记录等待 MAC，增加固定容量、5 秒过期的失败缓存，保留真实 MAC 和原数据库格式。
 - [LuCI 无 MAC 主机分组](nlbwmon/luci-ip-hosts.patch)：按 IP 区分未知 MAC，保留二层 MAC 汇总及明细链接。
-- [构建适配](../scripts/prepare-nlbwmon.py)：校验上游及补丁摘要，生成 r3 后台和界面包。
+- [构建适配](../scripts/prepare-nlbwmon.py)：校验上游及补丁摘要；当前生成 r4 后台与 r3 界面，r4 仅增加本轮 init 缓冲／采集间隔适配。
 - [验证与回滚](../docs/nlbwmon-routed-hosts-20261124.md)：原版故障复现、修复验收和适用边界分别记录。
 
 ## QuickStart 设备列表兼容候选

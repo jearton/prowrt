@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "freshImageDefaults": true,
+  "nativeEqosLifecycle": true,
+  "disabledHotplugPreservedForeignQueue": true,
+  "conflictingQueueRejected": true,
+  "invalidReloadPreservedPolicy": true,
+  "authenticatedApis": true,
+  "anonymousDenied": true,
+  "expiredRatesUnavailable": true,
+  "realClientBidirectionalBytes": true,
+  "ratesAndTotalsSameSource": true
+}
