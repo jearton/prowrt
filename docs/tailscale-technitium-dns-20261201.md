@@ -1,6 +1,6 @@
 # Tailscale 与 Technitium 的固定条件转发
 
-本项是 `25.12.6-20261201.1` 候选源码，尚未发布到完整固件。`25.12.6-20261130.1` 原始附件保持不变。本次在内置 `luci-app-tailscale 1.2.17-r3` 增加配置引导与只读诊断；Technitium 后台、technitium-console、Tailscale 核心、服务启停脚本和 DNS 默认配置均未修改。
+本项已随 [`25.12.6-20261201.1`](https://github.com/jearton/prowrt/releases/tag/v25.12.6-20261201.1) 于 2026-12-06（北京时间）发布到完整固件。`25.12.6-20261130.1` 原始附件保持不变。本次在内置 `luci-app-tailscale 1.2.17-r3` 增加配置引导与只读诊断；Technitium 后台、technitium-console、Tailscale 核心、服务启停脚本和 DNS 默认配置均未修改。
 
 ## 配置由谁管理
 
@@ -44,9 +44,11 @@ Tailscale 不可用时保留条件转发区域；无法由本地区域或所允�
 
 基础解析器和浏览器 RPC 是显式夹具。另已使用固定摘要的 Headscale 0.29.8、Tailscale 1.104.7、Technitium 15.6.2，注册隔离节点并实际验证：`accept-dns=false` 时 MagicDNS 与额外记录解析、冷／热缓存、断线后未缓存查询失败、本地区域继续应答、配置保持及无需重新注册的恢复。[真实服务证据](evidence/tailscale-technitium-20261201/live-services.json)。这不是生产 Headscale 配置或完整新镜像验收。当前没有配置生产 Technitium、修改真实域名、登录 Tailnet 或重启生产服务。真实部署仍需选择域名，验证正确答案、未命中记录、公共名称、控制面引导解析以及断线时的行为。
 
+完整镜像另由 [Linux CI 46659750259](https://github.com/jearton/prowrt/actions/runs/46659750259) 全新 QEMU 启动验收，包含新旧 DNS 菜单、已认证状态 RPC 和匿名拒绝；四附件及 GHCR 匿名下载校验见[本版验收](acceptance-20261201.1.md)。本轮没有在 PVE 或 Mac 浏览器重新安装此镜像；隔离浏览器测试、真实服务测试和完整镜像测试分别记录。
+
 ## 升级与回滚
 
-候选包升至 `luci-app-tailscale 1.2.17-r3`，严格包清单同步更新；完整镜像的菜单检查增加新旧 DNS 页面。其余包版本不变，未修改历史 manifest；候选 VERSION 已单独更新，不对已发布镜像进行替换。
+本版包升至 `luci-app-tailscale 1.2.17-r3`，严格包清单同步更新；完整镜像的菜单检查增加新旧 DNS 页面。其余包版本不变，未修改历史 manifest；VERSION 已单独更新，不对已发布镜像进行替换。
 
 本次没有配置迁移。回退至匹配的 ProWrt `1.2.17-r2` 菜单包可恢复原界面；原有 UCI、节点身份、DNS 区域和 OpenClash 联动保持。若部署者另外手工配置条件区域，应先备份对应区域，通过 Technitium 原生页面/API 按目标对象恢复，不能整份回灌旧配置覆盖并发修改。
 

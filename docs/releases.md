@@ -1,6 +1,23 @@
 # 固件发布与下载
 
-最新正式版为 [25.12.6-20261130.1](https://github.com/jearton/prowrt/releases/tag/v25.12.6-20261130.1)，于 2026-12-01 发布（北京时间）。
+最新正式版为 [25.12.6-20261201.1](https://github.com/jearton/prowrt/releases/tag/v25.12.6-20261201.1)，于 2026-12-06 发布（北京时间）；版本日期沿用编译源码版本号。
+
+- 新增“服务 → Tailscale → DNS 集成”：Technitium 原生条件转发引导与只读查询比较；具体域名仍由管理员在 Console 配置。
+- 内置 `luci-app-tailscale 1.2.17-r3`；保留旧 AdGuard 功能及已发布修复，不修改 DNS 后台／Console／核心或自动重写全局上游。
+- [完整 Linux CI](https://github.com/jearton/prowrt/actions/runs/46659750259)的 483 包、ABI、权限和身份通过，同一镜像全新 QEMU 启动及服务／菜单／认证验收通过；隔离 Chrome 和真实 Headscale／Tailscale／Technitium 专项通过。本轮未在 PVE 或 Mac 浏览器安装该镜像。
+- GitHub 四附件匿名完整下载摘要一致；[GHCR 发布与空凭据完整拉取](https://github.com/jearton/prowrt/actions/runs/47633338521)的 SHA256、gzip、镜像内身份通过。
+- 源码 `29ad4f97407c759aa58fffa5e30bcf81c66b5dd4`；[验收、配置边界与升级说明](acceptance-20261201.1.md)。现场同源流量速率和逐 IP 默认固定限速仍留待后续版本。
+
+```sh
+oras pull ghcr.io/jearton/prowrt:v25.12.6-20261201.1
+sha256sum -c SHA256SUMS
+```
+
+不可变引用：`ghcr.io/jearton/prowrt@sha256:6910c7e0b15af54c90b3e64693075aceb2997be370a877a089d5086404bde914`。[发布证据](evidence/firmware-20261201.1/publication.json)
+
+## 25.12.6-20261130.1 历史摘要
+
+上一正式版为 [25.12.6-20261130.1](https://github.com/jearton/prowrt/releases/tag/v25.12.6-20261130.1)，于 2026-12-01 发布（北京时间）。
 
 - “应用过滤”统一菜单名称并兼容旧地址；Tailscale 移至“服务”，旧书签保留，独立 VPN 分类移除。
 - 内置 `luci-app-oaf 7.0-r3`、`luci-app-tailscale 1.2.17-r2` 和 `luci-base 26.288.56989~75a306d-r3`；上一版连接页、RSS 与 Web 修复保留。

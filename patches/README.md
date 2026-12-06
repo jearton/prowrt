@@ -1,6 +1,6 @@
 # 定制补丁索引
 
-## Tailscale / Technitium DNS 引导与只读诊断（候选，未发布）
+## Tailscale / Technitium DNS 引导与只读诊断（25.12.6-20261201.1 已发布）
 
 - [DNS 集成页面](../sources/full/package/custom/luci-app-tailscale/htdocs/luci-static/resources/view/tailscale/dns.js)：原生条件转发引导，显示保存／实际 DNS 接受值，按需比较两个固定本机解析器的 A 应答。
 - [只读 helper](../sources/full/package/custom/luci-app-tailscale/root/usr/sbin/tailscale_dns_diagnostics)及既有 RPC 读权限：严格输入、每条查询 3 秒、避免服务器地址误匹配；不写配置、不加常驻进程或凭据。
