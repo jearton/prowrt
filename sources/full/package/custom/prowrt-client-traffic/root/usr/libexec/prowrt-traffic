@@ -24,7 +24,10 @@ while true do
   lastError=nil
  else
   history={}
-  if not lastError then nixio.syslog('err','prowrt-traffic: snapshot failed; rates expire after 15 seconds');lastError=true end
+  if not lastError then
+   local reason=good and 'nlbw command failed' or tostring(snapshot):gsub('[%c]',' '):sub(1,300)
+   nixio.syslog('err','prowrt-traffic: snapshot failed; rates expire after 15 seconds; '..reason);lastError=true
+  end
  end
  nixio.nanosleep(5)
 end
