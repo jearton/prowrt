@@ -66,6 +66,7 @@ start_service() {
 
 stop_service() {
 	if [ -f /var/run/prowrt-eqos/owned ]; then /usr/libexec/prowrt-eqos stop; return $?; fi
+	[ "$(uci -q get eqos.config.per_ip_default)" = 1 ] && return 0
 	eqos stop
 }
 

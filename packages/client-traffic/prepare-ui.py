@@ -13,7 +13,7 @@ def patch(s):
     replace('et[rt.ip]={downloadSpeedStr:rt.downloadSpeedStr||"0 B",uploadSpeedStr:rt.uploadSpeedStr||"0 B"}', 'et[rt.ip]={downloadSpeedStr:rt.downloadSpeedStr||"—",uploadSpeedStr:rt.uploadSpeedStr||"—",downloadBytesPerSecond:rt.downloadBytesPerSecond,uploadBytesPerSecond:rt.uploadBytesPerSecond}')
     replace('{downloadSpeedStr:et[rt.ip].downloadSpeedStr,uploadSpeedStr:et[rt.ip].uploadSpeedStr}', '{downloadSpeedStr:et[rt.ip].downloadSpeedStr,uploadSpeedStr:et[rt.ip].uploadSpeedStr,downloadBytesPerSecond:et[rt.ip].downloadBytesPerSecond,uploadBytesPerSecond:et[rt.ip].uploadBytesPerSecond}')
     replace('{downloadSpeedStr:rt.downloadSpeedStr||"0 B",uploadSpeedStr:rt.uploadSpeedStr||"0 B"}', '{downloadSpeedStr:"—",uploadSpeedStr:"—",downloadBytesPerSecond:null,uploadBytesPerSecond:null}')
-    replace('P.result&&(m.value=S(P.result,m.value))', 'm.value=S(P.success===0?P.result:[],m.value),window.prowrtDevices?.trafficStatus?.(P.accounting)')
+    replace('P.result&&(m.value=S(P.result,m.value))', 'm.value=S(P.success===0?P.result:[],m.value),window.prowrtTraffic.track(m.value,P.accounting),window.prowrtDevices?.trafficStatus?.(P.accounting)')
     # A hung backend request must not leave the previous samples on screen.
     # The rendered status/error is handled by the shared helper below.
     return s

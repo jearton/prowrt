@@ -33,6 +33,9 @@ preflight() {
 install() {
  local directory="$1" dev
  dev=$(getdev "$directory")
+ if tc qdisc show dev "$dev" | grep -v -E '^qdisc (noqueue|mq|fq_codel|pfifo_fast) 0: ' | grep -q .;then
+  echo 'Device acquired a conflicting queue policy' >&2;return 1
+ fi
  ip link add name "$IFB" type ifb || return 1
  ip link set dev "$IFB" alias prowrt-eqos || { ip link del dev "$IFB";return 1; }
  ip link set dev "$IFB" up || { ip link del dev "$IFB";return 1; }
@@ -64,6 +67,7 @@ mkdir "$W/previous"
 if [ -f "$STATE/owned" ];then cp "$STATE/device" "$STATE/policy.tc" "$STATE/status.json" "$W/previous/";fi
 stop_owned
 if ! install "$W";then
+ stop_owned || exit 1
  logger -t prowrt-eqos 'Policy installation failed; restoring previous owned policy'
  if [ -s "$W/previous/policy.tc" ];then install "$W/previous" || logger -t prowrt-eqos 'Previous policy restoration failed; inspect queues';fi
  exit 1

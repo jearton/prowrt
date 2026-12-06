@@ -83,6 +83,7 @@ function M.load()
  local v=st and st.size<=2097152 and json.parse(fs.readfile(path) or '')
  local now=tonumber((fs.readfile('/proc/uptime') or ''):match('^([%d.]+)'))
  if type(v)~='table' or not v.ready or not now or type(v.generatedMono)~='number' or now<v.generatedMono or now-v.generatedMono>15 then return end
+ v.cacheAgeSeconds=now-v.generatedMono
  return v
 end
 local function format(v)

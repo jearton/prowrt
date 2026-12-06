@@ -1,7 +1,11 @@
 ;(function(){
  'use strict';
  const keys=new Set(['uploadSpeedStr','downloadSpeedStr']);
+ let tracked=[],expires=0;
+ function expire(){if(!expires||Date.now()<expires)return;expires=0;for(const row of tracked){row.uploadBytesPerSecond=null;row.downloadBytesPerSecond=null;row.uploadSpeedStr='—';row.downloadSpeedStr='—';}window.prowrtDevices.trafficStatus?.({ready:false});}
+ setInterval(expire,1000);
  window.prowrtTraffic={
+  track(rows,info){tracked=rows;expires=Date.now()+(info?.ready?Math.max(0,15-(info.cacheAgeSeconds||0))*1000:1);expire();},
   allowed:c=>c?.trafficSortable===true&&keys.has(c.prop),
   value:(r,k)=>{const v=r[k==='uploadSpeedStr'?'uploadBytesPerSecond':'downloadBytesPerSecond'];return Number.isFinite(v)&&v>=0?v:-1;},
   sorted(rows,key,dir){
