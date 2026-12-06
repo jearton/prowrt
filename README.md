@@ -4,7 +4,7 @@ ProWrt 是基于 OpenWrt 25.12.6 x86/64 的 IPv4 路由器定制固件。使用 
 
 **[下载最新固件](https://github.com/jearton/prowrt/releases/latest)**：在发布页的 Assets 中下载 x86/64 UEFI 镜像和 `SHA256SUMS`，写盘前先校验。具体变更及适用范围以所选版本的发布说明为准。
 
-**验收记录**：[v25.12.6-20261201.1](https://github.com/jearton/prowrt/releases/tag/v25.12.6-20261201.1) 已发布，新增“服务 → Tailscale → DNS 集成”的 Technitium 条件转发引导与只读诊断。483 包精确版本、ABI、权限和身份检查通过，同一完整镜像在 Linux CI 中全新 QEMU 启动并完成服务、菜单及认证检查；隔离 Chrome 和真实 Headscale／Tailscale／Technitium 测试通过。GitHub 四附件与 GHCR 匿名完整下载校验通过，见[本版验收](docs/acceptance-20261201.1.md)。物理网口和硬件驱动仍需在目标设备验证。
+**验收记录**：[v25.12.6-20261206.1](https://github.com/jearton/prowrt/releases/tag/v25.12.6-20261206.1) 已发布，新增通用可配置的同源终端流量统计与逐 IP 默认固定限速。484 包精确版本、ABI、权限和身份通过；同一原始镜像全新 QEMU 启动、认证 Chrome 页面、真实字节采样及限速生命周期通过。Linux 原生 TC 两 IP 同时双向上限和旁路通过，GitHub／GHCR 匿名完整下载校验通过，见[本版验收](docs/acceptance-20261206.md)。限速默认关闭，物理接口和硬件吞吐仍需目标设备验证。
 
 **升级注意**：先备份配置和数据，保留旧启动盘或镜像。升级不会覆盖已初始化的 Technitium 设置；启用 OpenClash DNS 联动后，停止 OpenClash 不会自动恢复主 DNS 的公网上游，未缓存的公网域名可能暂时无法解析。
 
@@ -45,7 +45,7 @@ ProWrt 是基于 OpenWrt 25.12.6 x86/64 的 IPv4 路由器定制固件。使用 
 | 服务 → DDNS-GO | 动态域名更新 | [DDNS-GO](https://github.com/jeessy2/ddns-go)、[LuCI 插件](https://github.com/sirpdboy/luci-app-ddns-go) |
 | 服务 → 应用过滤 | 应用识别和访问控制 | [OpenAppFilter](https://github.com/destan19/OpenAppFilter) |
 | 服务 → Tailscale；网络 → 接口 | Tailscale 管理及 WireGuard 接口支持 | [Tailscale](https://github.com/tailscale/tailscale)、[LuCI Tailscale](https://github.com/jearton/luci-app-tailscale)、[WireGuard Tools](https://git.zx2c4.com/wireguard-tools/) |
-| 网络 → 负载均衡、定时限速、SQM | 多 WAN 策略、按规则限速、队列管理 | [mwan3 nftables 版本](https://github.com/dl12345/mwan3)、[Lean LuCI](https://github.com/coolsnowwolf/luci/tree/f43c53a60f11f5d635b7127c775e9c04e2be191d)、[EQoS Plus](https://github.com/sirpdboy/luci-app-eqosplus)、[SQM](https://github.com/tohojo/sqm-scripts) |
+| 网络 → 负载均衡、网速控制、SQM | 多 WAN 策略、按规则限速、队列管理 | [mwan3 nftables 版本](https://github.com/dl12345/mwan3)、[Lean LuCI](https://github.com/coolsnowwolf/luci/tree/f43c53a60f11f5d635b7127c775e9c04e2be191d)、[EQoS Plus](https://github.com/sirpdboy/luci-app-eqosplus)、[SQM](https://github.com/tohojo/sqm-scripts) |
 | 服务 → 带宽监控；网络 → 网速测试、IP/MAC 绑定 | 客户端和接口计量、测速、静态邻居 | [nlbwmon](https://github.com/jow-/nlbwmon)、[vnStat 配方](https://github.com/openwrt/packages/tree/093d551675b1119a06ef224d419905e8d6b2af1a/net/vnstat2)、[网速测试 LuCI](https://github.com/muink/luci-app-netspeedtest)、[iperf3](https://github.com/esnet/iperf)、[LibreSpeed](https://github.com/librespeed/speedtest-go)、[Lean LuCI](https://github.com/coolsnowwolf/luci/tree/f43c53a60f11f5d635b7127c775e9c04e2be191d) |
 | 网络 → DHCP/DNS、Macvlan | 定制快捷页面，沿用 OpenWrt 原生配置接口 | [本项目菜单和页面](image-files/network-ui)、[netifd](https://git.openwrt.org/project/netifd.git) |
 | 网络 → 接口 | 完整版构建启用以太网链路聚合驱动 `kmod-bonding` | [OpenWrt bonding 配方](https://github.com/openwrt/openwrt/blob/v25.12.6/package/kernel/linux/modules/netsupport.mk) |
@@ -63,13 +63,18 @@ ProWrt 是基于 OpenWrt 25.12.6 x86/64 的 IPv4 路由器定制固件。使用 
 - **家长控制**：删除首页卡片，保留 OpenAppFilter 的原生服务入口和已有配置。`25.12.6-20261130.1` 起将菜单统一为“应用过滤”，兼容旧 `/services/appfilter` 地址，内置 `luci-app-oaf 7.0-r3`；历史附件保持不变，见[修改说明](docs/appfilter-menu-20261130.md)。
 - **浮动网关**：隐藏设备管理“全局设置”中的页签，不安装 floatip。
 - **Tailscale 菜单**：`25.12.6-20261130.1` 起移至“服务 → Tailscale”，移除独立 VPN 顶级菜单，兼容旧书签；节点身份、权限和隧道设置保持原样，见[菜单调整](docs/tailscale-services-menu-20261130.md)。
-- **限速入口**：全局设置的 IP 限速、限速设备列表及对应快捷操作统一打开现有“网络 → 定时限速（EQoS）”，不再检查 `app-meta-eqos` 是否安装；不自动启用限速。
+- **限速入口**：全局设置的 IP 限速、限速设备列表及对应快捷操作统一打开现有“网络 → 网速控制（EQoS）”，不再检查 `app-meta-eqos` 是否安装；不自动启用限速。
 - **SNMP 设备发现**：保留只读设备列表、首页发现数量及已有名称缓存；随包提供可配置采集器，默认不配置交换机、不启用采集，不带任何现场地址或凭据。升级保留旧采集器，避免重复轮询。
 - **原有测速工具**：继续保留 `luci-app-netspeedtest`。FastNet 当前界面含“5 次体验／论坛激活”提示，不承诺无限免费设备测速。
 
 具体版本、验收边界、配置保留和回滚见 [FastNet 与首页维护说明](docs/quickstart-fastnet-20261126.md)。
 
-现场新增的同源流量速率／排序和逐 IP 默认固定限速留待下一版。本版升级会替换相关包文件，仅保留 UCI 不能保留现场包文件补丁；依赖这些能力的生产系统先使用独立测试磁盘验证。
+### 同源流量统计与逐 IP 默认限速（25.12.6-20261206.1）
+
+- **网络 → 终端流量统计**：选择客户端接口、额外／排除网段和缓冲档位；每 5 秒读取 nlbwmon，约 30 秒平均，列表／排序／合计同源，过期显示“—”，排除本机全部 IPv4。
+- **网络 → 网速控制（EQoS）**：保留手工模式；逐 IP 模式默认关闭，可设软件接口、受限／排除网段、每 IP 双向上限及私有对端旁路，不固定现场网段或速率。
+- 每 IP 独立固定上限，不依赖 MAC／DHCP／SNMP 发现；非法配置保留原策略，拒绝覆盖其它显式队列，关闭状态接口事件不触碰队列。
+- 升级前备份配置、统计库和旧启动盘，停用旧现场采样器；仅保留 UCI 不能保留直接修改的旧包文件，不要整份恢复旧控制器、脚本或 `/www`。见[配置、迁移及回滚](docs/client-traffic-eqos-20261206.md)。
 
 ### 本项目的补丁和调整
 

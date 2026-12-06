@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "sourceRevision": "158346e20fe884ae28000f34776d6c1e40646978",
+  "ciRun": 47642374239,
+  "result": {
+    "status": "passed",
+    "generatedAddresses": 1783,
+    "perIpLimitMbps": 40,
+    "twoConcurrentIpMbps": [
+      [
+        38.21031240066005,
+        37.949491155604356
+      ],
+      [
+        38.1384762231941,
+        38.1384762231941
+      ]
+    ],
+    "excludedIpMbps": [
+      150.1483655740095,
+      150.1483655740095
+    ],
+    "privatePeerMbps": [
+      150.14962676604907,
+      150.14962676604907
+    ],
+    "productionInterfacesTouched": false
+  }
+}

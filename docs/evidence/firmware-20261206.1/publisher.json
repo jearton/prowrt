@@ -1,0 +1,66 @@
+{
+  "status": "passed",
+  "id": 47650394224,
+  "head_sha": "158346e20fe884ae28000f34776d6c1e40646978",
+  "html_url": "https://github.com/jearton/prowrt/actions/runs/47650394224",
+  "steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success",
+      "started_at": "2026-12-06T12:38:19Z",
+      "completed_at": "2026-12-06T12:38:21Z"
+    },
+    {
+      "name": "Validate release tag",
+      "conclusion": "success",
+      "started_at": "2026-12-06T12:38:21Z",
+      "completed_at": "2026-12-06T12:38:22Z"
+    },
+    {
+      "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "conclusion": "success",
+      "started_at": "2026-12-06T12:38:22Z",
+      "completed_at": "2026-12-06T12:38:27Z"
+    },
+    {
+      "name": "Download and verify the release bundle",
+      "conclusion": "success",
+      "started_at": "2026-12-06T12:38:27Z",
+      "completed_at": "2026-12-06T12:38:52Z"
+    },
+    {
+      "name": "Run oras-project/setup-oras@22ce207df3b08e061f537244349aac6ae1d214f6",
+      "conclusion": "success",
+      "started_at": "2026-12-06T12:38:52Z",
+      "completed_at": "2026-12-06T12:38:52Z"
+    },
+    {
+      "name": "Publish and verify the OCI artifact",
+      "conclusion": "success",
+      "started_at": "2026-12-06T12:38:52Z",
+      "completed_at": "2026-12-06T12:39:06Z"
+    },
+    {
+      "name": "Verify public anonymous download",
+      "conclusion": "success",
+      "started_at": "2026-12-06T12:39:06Z",
+      "completed_at": "2026-12-06T12:39:16Z"
+    },
+    {
+      "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "conclusion": "success",
+      "started_at": "2026-12-06T12:39:16Z",
+      "completed_at": "2026-12-06T12:39:16Z"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success",
+      "started_at": "2026-12-06T12:39:16Z",
+      "completed_at": "2026-12-06T12:39:16Z"
+    }
+  ],
+  "immutableRef": "ghcr.io/jearton/prowrt@sha256:14e394d1c355c6fc726dc73a3fd1d26881ac41ea1ea94204761a38d5ae35a8d7",
+  "anonymousRegistryManifestReadback": "passed",
+  "emptyCredentialFullPull": "passed",
+  "sha256GzipAndImageIdentity": "passed"
+}

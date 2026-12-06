@@ -1,6 +1,23 @@
 # 固件发布与下载
 
-最新正式版为 [25.12.6-20261201.1](https://github.com/jearton/prowrt/releases/tag/v25.12.6-20261201.1)，于 2026-12-06 发布（北京时间）；版本日期沿用编译源码版本号。
+最新正式版为 [25.12.6-20261206.1](https://github.com/jearton/prowrt/releases/tag/v25.12.6-20261206.1)，于 2026-12-06 发布（北京时间）。
+
+- 同源终端流量：可配置接口／网段／排除和缓冲，列表、数值排序与合计同用 nlbwmon 缓存，约 30 秒平均，过期显示“—”，排除本机全部 IPv4。
+- 逐 IP 默认固定限速：可配置软件接口、受限／排除网段及双向上限，默认关闭；无现场网段或 200 Mbps 默认值，保留手工模式。
+- [完整 CI](https://github.com/jearton/prowrt/actions/runs/47642374283)的 484 包、ABI、权限、身份及原始镜像全新 QEMU／Chrome／真实流量验收通过；独立 Linux TC 两 IP 双向吞吐及旁路通过。
+- GitHub 四附件匿名完整下载校验通过；[GHCR 发布与空凭据完整拉取](https://github.com/jearton/prowrt/actions/runs/47650394224)通过。
+- 源码 `158346e20fe884ae28000f34776d6c1e40646978`；[验收与实际边界](acceptance-20261206.md)、[配置和升级回滚](client-traffic-eqos-20261206.md)。未刷写生产设备。
+
+```sh
+oras pull ghcr.io/jearton/prowrt:v25.12.6-20261206.1
+sha256sum -c SHA256SUMS
+```
+
+不可变引用：`ghcr.io/jearton/prowrt@sha256:14e394d1c355c6fc726dc73a3fd1d26881ac41ea1ea94204761a38d5ae35a8d7`。[发布证据](evidence/firmware-20261206.1/publication.json)
+
+## 25.12.6-20261201.1 历史摘要
+
+上一正式版为 [25.12.6-20261201.1](https://github.com/jearton/prowrt/releases/tag/v25.12.6-20261201.1)，于 2026-12-06 发布（北京时间）；版本日期沿用编译源码版本号。
 
 - 新增“服务 → Tailscale → DNS 集成”：Technitium 原生条件转发引导与只读查询比较；具体域名仍由管理员在 Console 配置。
 - 内置 `luci-app-tailscale 1.2.17-r3`；保留旧 AdGuard 功能及已发布修复，不修改 DNS 后台／Console／核心或自动重写全局上游。

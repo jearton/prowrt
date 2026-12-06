@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "releaseId": 471173478,
+  "transport": "Public GitHub release asset API, no Authorization header",
+  "files": {
+    "build.json": {
+      "size": 1029,
+      "sha256": "aecd2385e869f1d7896bb82af597625a690090d852123ceb21d0fe0580a0c966",
+      "status": "passed"
+    },
+    "openwrt-x86-64-generic-squashfs-combined-efi.img.gz": {
+      "size": 190754431,
+      "sha256": "94c391d803d9668dc277ffa07e36e02a0c9de6d4cd1b373b0368b22ebac2f577",
+      "status": "passed"
+    },
+    "openwrt-x86-64-generic.manifest": {
+      "size": 13768,
+      "sha256": "bac36b0d81afe73bb3ccd9aa1bc3eace303225f515f088a2285b3ee9200551ac",
+      "status": "passed"
+    },
+    "SHA256SUMS": {
+      "size": 293,
+      "sha256": "827456d3e11b69363e8ec7f452ce88ba39f2931a39e2b9667250a3e198d2b726",
+      "status": "passed"
+    }
+  },
+  "sha256GzipAndMetadata": "passed"
+}

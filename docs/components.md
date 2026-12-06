@@ -16,8 +16,9 @@
 | 服务 → DDNS-GO | [DDNS-GO 6.17.8](https://github.com/jeessy2/ddns-go) | 动态 DNS |
 | 服务 → Tailscale；网络 → 接口（WireGuard） | [LuCI Tailscale 1.2.17](https://github.com/jearton/luci-app-tailscale)、[Tailscale 1.104.7](https://github.com/tailscale/tailscale)、WireGuard | 远程接入和隧道；`25.12.6-20261130.1` 起合并菜单，见[调整说明](tailscale-services-menu-20261130.md) |
 | 服务 → 应用过滤 | [OpenAppFilter](https://github.com/destan19/OpenAppFilter) | 应用识别与过滤 |
-| 网络 → 负载均衡、定时限速、SQM 队列管理 | [nftables mwan3](https://github.com/dl12345/mwan3)、EQoS/EQoS Plus、SQM | 多 WAN 策略、限速和队列管理 |
+| 网络 → 负载均衡、网速控制、SQM 队列管理 | [nftables mwan3](https://github.com/dl12345/mwan3)、EQoS/EQoS Plus、SQM | 多 WAN 策略、限速和队列管理 |
 | 服务 → 带宽监控；网络 → 网速测试、IP/MAC 绑定 | nlbwmon、vnStat2、iperf3/LibreSpeed、Arpbind | 计量、测速和静态邻居 |
+| 网络 → 终端流量统计 | ProWrt 共享 nlbwmon 采样 | 默认 LAN；可配范围／排除／接收缓冲；列表和合计同源，过期不可用 |
 | 网络 → 接口、防火墙 | 原生 netifd 支持 Macvlan、多 PPPoE、fw4 软件流量卸载 | 对应旧 Macvlan、多拨、Turbo ACC 的部分功能；双 WAN 与硬件选项按设备验收 |
 
 固件服务集中于路由、DNS、VPN、流量管理和监控。Technitium 使用原生后台和控制台；镜像不包含 Docker、Samba、WebDAV、DDNSTO、下载服务和网易云解锁。
@@ -29,7 +30,9 @@
 - 首页网络测速／服务 → FastNet：内置 FastNet 0.8.10、共享 LuCI 认证和应用注册组件；原有“网络 → 网速测试”保留。
 - 首页家长控制卡片删除；设备管理的浮动网关页签隐藏。
 - “应用过滤”名称及旧 `/services/appfilter` 地址兼容已随 `25.12.6-20261130.1` 的 `luci-app-oaf 7.0-r3` 发布；`25.12.6-20261126.1` 仍为 `7.0-r2` 和旧菜单名称，见[修改说明](appfilter-menu-20261130.md)。
-- 限速入口接“网络 → 定时限速（EQoS）”；默认不启用限速。
+- 限速入口接“网络 → 网速控制（EQoS）”；默认不启用限速。
 - SNMP 只读发现保留，采集目标／凭据由部署者配置，通用固件不包含现场值。
 
 FastNet／首页调整自 `25.12.6-20261126` 起发布，菜单调整已随 `25.12.6-20261130.1` 通过新镜像验收；历史 `25.12.6-20261124.3` 镜像没有 FastNet。包级验收、具体版本和回滚见 [维护说明](quickstart-fastnet-20261126.md)。
+
+`25.12.6-20261206.1` 内置 `prowrt-client-traffic 1.0.0-r1`、`luci-app-eqos 1.0.0-r1`、`nlbwmon 2025.06.02~29236be6-r4`、`luci-app-quickstart 0.12.10-r4`、`prowrt-snmp-discovery 1.0.0-r2` 及 `tc-full 6.18.0-r2`。EQoS 保留手工模式，新增逐 IP 固定上限默认关闭；不带现场网段、接口和 200 Mbps 值。[配置、默认值和回滚](client-traffic-eqos-20261206.md)、[完整镜像验收](acceptance-20261206.md)。
