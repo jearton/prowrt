@@ -117,6 +117,7 @@ jobs:
           lua5.1 tests/client-traffic/rates.lua .
           lua5.1 tests/eqos/policy.lua .
           node tests/client-traffic/sort.cjs
+          python3 tests/eqos/hotplug.py
           find sources/full/package/custom/prowrt-client-traffic/root sources/full/package/custom/luci-app-eqos/root -type f -name '*.lua' -exec luac5.1 -p {} +
           sh -n sources/full/package/custom/luci-app-eqos/root/usr/libexec/prowrt-eqos sources/full/package/custom/luci-app-eqos/root/etc/init.d/eqos sources/full/package/custom/prowrt-client-traffic/root/etc/init.d/prowrt-traffic
           node --check sources/full/package/custom/luci-app-eqos/htdocs/luci-static/resources/view/eqos.js
