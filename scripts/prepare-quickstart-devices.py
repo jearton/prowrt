@@ -6,6 +6,7 @@ import importlib.util
 from pathlib import Path
 import re
 import shutil
+import subprocess
 import sys
 
 REPO = Path(__file__).resolve().parents[1]
@@ -133,6 +134,7 @@ def prepare(package):
     assert re.search(r'^PKG_RELEASE:=1$', recipe.read_text(), re.M)
     controller.write_text(text)
     index.write_text(javascript)
+    subprocess.run(["node", "--check", str(index)], check=True)
     shutil.copy2(REPO / 'packages/quickstart-devices/devices.lua', payload / 'usr/lib/lua/luci/prowrt_quickstart_devices.lua')
     shutil.copy2(REPO / 'packages/quickstart-devices/errors.js', assets / 'prowrt-devices.js')
     with (assets / 'prowrt-devices.js').open('a') as helper:
