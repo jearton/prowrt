@@ -2,9 +2,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Adapt the verified QuickStart LuCI entry without patching its Go binary."""
 import hashlib
+import importlib.util
 from pathlib import Path
 import re
 import shutil
+import subprocess
 import sys
 
 REPO = Path(__file__).resolve().parents[1]
@@ -25,6 +27,17 @@ def prepare(package):
     opening = 'function istore_backend()'
     gate = '''
   local path = http.urldecode((http.getenv("REQUEST_URI") or ""):match("^[^?]+") or "")
+  if http.getenv("REQUEST_METHOD") == "GET" and path:match("^/cgi%-bin/luci/istore/lanctrl/speedsForDevices/?$") then
+    http.prepare_content("application/json")
+    http.header("Cache-Control", "no-store")
+    if not get_session() then
+      http.status(401, "Authentication required")
+      http.write_json({success=-1000,error="Authentication required"})
+      return
+    end
+    http.write_json(require("luci.prowrt_traffic").response())
+    return
+  end
   local is_devices = http.getenv("REQUEST_METHOD") == "GET" and path:match("^/cgi%-bin/luci/istore/lanctrl/listDevices/?$")
   if http.getenv("REQUEST_METHOD") == "GET" and path:match("^/cgi%-bin/luci/istore/lingjing/snmpSummary/?$") then
     http.prepare_content("application/json")
@@ -39,7 +52,7 @@ def prepare(package):
   if http.getenv("REQUEST_METHOD") == "POST" and path:match("^/cgi%-bin/luci/istore/lanctrl/") then
     local discovery = require "luci.prowrt_quickstart_devices"
     local cursor = require("luci.model.uci").cursor()
-    if cursor:get('quickstart','main','snmp_discovery') == '1' or discovery.readonly(discovery.interfaces(cursor)) then
+    if cursor:get('prowrt_traffic','main','enabled') == '1' or cursor:get('quickstart','main','snmp_discovery') == '1' or discovery.readonly(discovery.interfaces(cursor)) then
       http.status(403, "Read-only discovery")
       http.prepare_content("application/json")
       http.write_json({success=-1000,error="Multi-interface discovery is read-only; use native management pages"})
@@ -113,14 +126,20 @@ def prepare(package):
     for before, after in edits.items():
         assert javascript.count(before) == 1, before
         javascript = javascript.replace(before, after, 1)
+    spec = importlib.util.spec_from_file_location('client_traffic_ui', REPO / 'packages/client-traffic/prepare-ui.py')
+    adapter = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(adapter)
+    javascript = adapter.patch(javascript)
     recipe = package / 'Makefile'
     assert re.search(r'^PKG_RELEASE:=1$', recipe.read_text(), re.M)
     controller.write_text(text)
     index.write_text(javascript)
+    subprocess.run(["node", "--check", str(index)], check=True)
     shutil.copy2(REPO / 'packages/quickstart-devices/devices.lua', payload / 'usr/lib/lua/luci/prowrt_quickstart_devices.lua')
     shutil.copy2(REPO / 'packages/quickstart-devices/errors.js', assets / 'prowrt-devices.js')
     with (assets / 'prowrt-devices.js').open('a') as helper:
         helper.write((REPO / 'packages/quickstart-devices/home-count.js').read_text())
+        helper.write((REPO / 'packages/client-traffic/sort.js').read_text())
     digest = hashlib.sha256()
     for asset in sorted(p for p in assets.rglob('*') if p.is_file()):
         digest.update(asset.relative_to(assets).as_posix().encode() + b'\0' + asset.read_bytes())
@@ -128,11 +147,11 @@ def prepare(package):
     html = re.sub(r'v=istoreos-[a-f0-9]+', 'v=' + version, template.read_text())
     html = html.replace('<script type="module"', '<script src="/luci-static/quickstart/prowrt-devices.js?v=' + version + '"></script>\n<script type="module"', 1)
     template.write_text(html)
-    makefile = re.sub(r'^PKG_RELEASE:=1$', 'PKG_RELEASE:=3', recipe.read_text(), flags=re.M)
-    makefile, count = re.subn(r'^(  DEPENDS:=.*)$', r'\1 +prowrt-snmp-discovery +luci-app-fastnet +luci-app-eqos', makefile, flags=re.M)
+    makefile = re.sub(r'^PKG_RELEASE:=1$', 'PKG_RELEASE:=4', recipe.read_text(), flags=re.M)
+    makefile, count = re.subn(r'^(  DEPENDS:=.*)$', r'\1 +prowrt-snmp-discovery +luci-app-fastnet +luci-app-eqos +prowrt-client-traffic', makefile, flags=re.M)
     assert count == 1
     recipe.write_text(makefile)
-    print('Prepared QuickStart LuCI r3 native service entries and SNMP hooks; Go binary unchanged; assets ' + version)
+    print('Prepared QuickStart LuCI r4 native service entries and SNMP hooks; Go binary unchanged; assets ' + version)
 
 
 if __name__ == '__main__':

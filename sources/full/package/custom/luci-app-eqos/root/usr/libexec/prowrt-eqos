@@ -1,0 +1,75 @@
+#!/bin/sh
+# Own only the dedicated root handles/IFB; validate before replacing a policy.
+set -eu
+STATE=/var/run/prowrt-eqos
+LOCK=/var/run/prowrt-eqos.lock
+IFB=prowrt-eqos-up
+mkdir "$LOCK" 2>/dev/null || { echo 'EQoS operation already running' >&2;exit 1; }
+trap 'rm -rf "$LOCK"' EXIT HUP INT TERM
+mkdir -p "$STATE";chmod 700 "$STATE"
+getdev() { cat "$1/device"; }
+stop_owned() {
+ [ -f "$STATE/owned" ] || return 0
+ local dev
+ dev=$(getdev "$STATE")
+ if tc qdisc show dev "$dev" 2>/dev/null | grep -q '^qdisc ingress ffff:';then
+  tc filter show dev "$dev" parent ffff: > "$STATE/ingress.current"
+  if ! cmp -s "$STATE/ingress.current" "$STATE/ingress.saved";then
+   echo 'Ingress filters changed by another owner; refusing removal' >&2;return 1
+  fi
+ fi
+ if tc qdisc show dev "$dev" 2>/dev/null | grep -q '^qdisc htb 7e01: root';then tc qdisc del dev "$dev" root;fi
+ if tc qdisc show dev "$dev" 2>/dev/null | grep -q '^qdisc ingress ffff:';then tc qdisc del dev "$dev" ingress;fi
+ if [ "$(cat /sys/class/net/$IFB/ifalias 2>/dev/null || true)" = prowrt-eqos ];then ip link del dev "$IFB";fi
+ rm -f "$STATE/owned" "$STATE/status.json"
+}
+preflight() {
+ local dev="$1"
+ if [ -f "$STATE/owned" ] && [ "$dev" = "$(getdev "$STATE")" ];then return 0;fi
+ if tc qdisc show dev "$dev" | grep -v -E '^qdisc (noqueue|mq|fq_codel|pfifo_fast) 0: ' | grep -q .;then echo 'Selected device has an existing queue policy' >&2;return 1;fi
+ # Default mq/fq_codel is replaceable only as the device's default root;
+ # explicit shaping/ingress policies above are never removed.
+}
+install() {
+ local directory="$1" dev
+ dev=$(getdev "$directory")
+ if tc qdisc show dev "$dev" | grep -v -E '^qdisc (noqueue|mq|fq_codel|pfifo_fast) 0: ' | grep -q .;then
+  echo 'Device acquired a conflicting queue policy' >&2;return 1
+ fi
+ ip link add name "$IFB" type ifb || return 1
+ ip link set dev "$IFB" alias prowrt-eqos || { ip link del dev "$IFB";return 1; }
+ ip link set dev "$IFB" up || { ip link del dev "$IFB";return 1; }
+ cp "$directory/device" "$STATE/device" || return 1
+ touch "$STATE/owned"
+ # Replace a kernel default qdisc only after successful config compilation.
+ tc qdisc del dev "$dev" root 2>/dev/null || true
+ if ! tc -batch "$directory/policy.tc";then
+  tc filter show dev "$dev" parent ffff: > "$STATE/ingress.saved" 2>/dev/null || true
+  stop_owned;return 1
+ fi
+ tc filter show dev "$dev" parent ffff: > "$STATE/ingress.saved"
+ cp "$directory/policy.tc" "$STATE/policy.tc"
+ cp "$directory/status.json" "$STATE/status.json"
+}
+case "${1:-}" in
+ stop) stop_owned;exit 0;;
+ start) ;;
+ *) echo 'Usage: prowrt-eqos start|stop' >&2;exit 2;;
+esac
+W=$(mktemp -d "$STATE/build.XXXXXX")
+trap 'rm -rf "$W" "$LOCK"' EXIT HUP INT TERM
+# Throws on invalid rates, invalid scope, missing interface or too many hosts.
+/usr/libexec/prowrt-eqos-compile "$W"
+DEV=$(getdev "$W")
+preflight "$DEV"
+if [ ! -f "$STATE/owned" ] && ip link show dev "$IFB" >/dev/null 2>&1;then echo 'Dedicated IFB already exists without ownership' >&2;exit 1;fi
+mkdir "$W/previous"
+if [ -f "$STATE/owned" ];then cp "$STATE/device" "$STATE/policy.tc" "$STATE/status.json" "$W/previous/";fi
+stop_owned
+if ! install "$W";then
+ stop_owned || exit 1
+ logger -t prowrt-eqos 'Policy installation failed; restoring previous owned policy'
+ if [ -s "$W/previous/policy.tc" ];then install "$W/previous" || logger -t prowrt-eqos 'Previous policy restoration failed; inspect queues';fi
+ exit 1
+fi
+logger -t prowrt-eqos "Applied independent IPv4 limits on $DEV"

@@ -18,6 +18,7 @@ requests = []
 for name, digest in lock['source_files_sha256'].items():
     requests.append(('source/' + name, 'https://raw.githubusercontent.com/jow-/nlbwmon/' + lock['source_commit'] + '/' + name, digest))
 requests.extend([
+    ('backend/files/nlbwmon.init', 'https://raw.githubusercontent.com/openwrt/packages/093d551675b1119a06ef224d419905e8d6b2af1a/net/nlbwmon/files/nlbwmon.init', lock['init_sha256']),
     ('backend/Makefile', 'https://raw.githubusercontent.com/openwrt/packages/093d551675b1119a06ef224d419905e8d6b2af1a/net/nlbwmon/Makefile', lock['recipe_sha256']),
     ('luci/Makefile', 'https://raw.githubusercontent.com/openwrt/luci/75a306df84a020c57a631ef5b4c02ace56d93387/applications/luci-app-nlbwmon/Makefile', lock['luci_recipe_sha256']),
     ('luci/htdocs/luci-static/resources/view/nlbw/display.js', 'https://raw.githubusercontent.com/openwrt/luci/75a306df84a020c57a631ef5b4c02ace56d93387/applications/luci-app-nlbwmon/htdocs/luci-static/resources/view/nlbw/display.js', lock['luci_display_sha256'])

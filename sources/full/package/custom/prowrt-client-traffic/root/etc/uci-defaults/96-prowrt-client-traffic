@@ -1,0 +1,19 @@
+#!/bin/sh
+# Adopt the explicit old site opt-in, never enable limits on a fresh install.
+if [ "$(uci -q get eqos.config.lingjing_per_ip)" = 1 ] && [ -z "$(uci -q get eqos.config.per_ip_default)" ]; then
+ uci set eqos.config.per_ip_default=1
+ uci set eqos.config.bypass_private=1
+ # Map a saved raw device to a logical interface only when the mapping is unique.
+ device=$(uci -q get eqos.config.sw_interface)
+ logical=
+ for name in $(uci show network | sed -n 's/^network\.\([^.=]*\)=interface$/\1/p');do
+  if [ "$(uci -q get network.$name.device)" = "$device" ];then
+   if [ -n "$logical" ];then logical=;break;fi
+   logical=$name
+  fi
+ done
+ [ -z "$logical" ] || uci set eqos.config.sw_interface="$logical"
+ uci commit eqos
+ logger -t prowrt-traffic 'Migrated explicit site per-IP settings; rates and scopes preserved'
+fi
+exit 0

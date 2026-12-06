@@ -1,0 +1,1 @@
+{"prowrt-client-traffic":{"description":"Client accounting scope and shared rates","read":{"uci":["prowrt_traffic","nlbwmon"],"ubus":{"network.interface":["dump"]}},"write":{"uci":["prowrt_traffic"]}}}

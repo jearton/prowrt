@@ -1,0 +1,20 @@
+#!/usr/bin/lua
+local fs=require 'nixio.fs';local u=require('luci.model.uci').cursor();local json=require 'luci.jsonc';local util=require 'luci.util';local ip=require 'luci.prowrt_ipv4'
+local c;u:foreach('eqos','eqos',function(row)if not c then c=row end end);assert(c,'EQoS settings missing')
+local selected=c.sw_interface or 'lan';assert(#selected<=32 and selected:match('^[%w_.:%-]+$'),'Invalid interface')
+local status=util.ubus('network.interface.'..selected,'status',{});local device
+if status and status.up then device=status.l3_device or status.device else
+ -- Existing site configurations may select a device directly. Do not silently
+ -- fall back from a known, down logical interface to an unrelated device.
+ if not status and ip.device(selected) and fs.access('/sys/class/net/'..selected)then device=selected end
+end
+assert(ip.device(device),'Selected interface unavailable')
+local localAddresses={};local dump=util.ubus('network.interface','dump',{})or{}
+for _,s in ipairs(dump.interface or {})do for _,a in ipairs(s['ipv4-address']or{})do localAddresses[#localAddresses+1]=a.address end end
+local rules={};u:foreach('eqos','device',function(row)rules[#rules+1]=row end)
+local p=require('luci.prowrt_eqos_policy').prepare(c,rules,device,localAddresses)
+local dir=assert(arg[1]);assert(dir:match('^/[%w%._/%-]+$'))
+assert(fs.writefile(dir..'/policy.tc',require('luci.prowrt_eqos_policy').batch(p)))
+assert(fs.writefile(dir..'/device',device..'\n'))
+local networks,excluded={},{};for _,n in ipairs(p.networks)do networks[#networks+1]=n.text end;for _,n in ipairs(p.excluded)do excluded[#excluded+1]=n.text end
+assert(fs.writefile(dir..'/status.json',json.stringify({interface=device,logicalInterface=selected,ifb=p.ifb,upload=p.upload,download=p.download,hostCount=p.count,networks=networks,excluded=excluded,bypassPrivate=p.bypassPrivate,generatedAt=os.time()})))

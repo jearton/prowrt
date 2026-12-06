@@ -1,7 +1,7 @@
 #!/bin/sh
-[ "$ACTION" = "ifup" ] || exit 0
-[ "$INTERFACE" = "lan" ] || exit 0
-
-[ "$(uci -q get eqos.config.mode)" = "nss" ] && exit 0
-
-/etc/init.d/eqos start
+[ "$ACTION" = ifup ] || exit 0
+selected=$(uci -q get eqos.config.sw_interface)
+[ -n "$selected" ] || selected=lan
+[ "$INTERFACE" = "$selected" ] || [ "$DEVICE" = "$selected" ] || exit 0
+[ "$(uci -q get eqos.config.mode)" = nss ] && exit 0
+/etc/init.d/eqos reload

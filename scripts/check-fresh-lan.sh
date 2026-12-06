@@ -11,7 +11,7 @@ if [[ -z ${OPENWRT_CI_NETNS:-} ]]; then
     sudo ip netns exec "$namespace" env OPENWRT_CI_NETNS="$namespace" \
         FRESH_LAN_FIXTURE_APKS="${FRESH_LAN_FIXTURE_APKS:-}" \
         FRESH_LAN_FIXTURE_TTYD_INIT="${FRESH_LAN_FIXTURE_TTYD_INIT:-}" \
-        PROWRT_FIRMWARE_SOURCE="${PROWRT_FIRMWARE_SOURCE:-}" bash "$0" "$@"
+        PLAYWRIGHT_MODULE="${PLAYWRIGHT_MODULE:-}" PROWRT_FIRMWARE_SOURCE="${PROWRT_FIRMWARE_SOURCE:-}" bash "$0" "$@"
     exit 0
 fi
 [[ $(ip netns identify $$) = "$OPENWRT_CI_NETNS" ]]
@@ -161,6 +161,8 @@ if [[ -z ${FRESH_LAN_FIXTURE_APKS:-} ]]; then
     # The legacy DNS-only fixture does not replace OAF, Tailscale or navigation.
     # The exact newly compiled image must always pass the new menu checks.
     python3 "$repo/scripts/check-appfilter-live.py" "$test_dir"
+    python3 "$repo/scripts/check-client-traffic-live.py" "$test_dir"
+    node "$repo/scripts/check-client-traffic-browser.cjs" "$test_dir"
 fi
 python3 "$repo/scripts/lan-vm.py" forced-dns "$test_dir"
 if [[ -f $repo/VERSION && -z ${FRESH_LAN_FIXTURE_APKS:-} ]]; then

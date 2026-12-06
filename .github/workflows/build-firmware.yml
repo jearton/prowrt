@@ -147,7 +147,9 @@ jobs:
 
       - name: Boot the new image and check LAN services
         run: |
-          sudo apt-get install -qy --no-install-recommends qemu-system-x86 ovmf python3-websocket dnsutils tcpdump
+          sudo apt-get install -qy --no-install-recommends qemu-system-x86 ovmf python3-websocket dnsutils tcpdump iperf3
+          npm install --prefix "$RUNNER_TEMP/client-browser" --ignore-scripts --no-package-lock --no-audit --no-fund playwright@1.62.1
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/client-browser/node_modules/playwright"
           if test -c /dev/kvm; then
             sudo chown "$(id -u)" /dev/kvm
             test -r /dev/kvm && test -w /dev/kvm

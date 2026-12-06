@@ -1,0 +1,1 @@
+{"admin/network/prowrt_traffic":{"title":"终端流量统计","order":65,"action":{"type":"view","path":"prowrt-traffic"},"depends":{"acl":["prowrt-client-traffic"],"uci":{"prowrt_traffic":true}}}}

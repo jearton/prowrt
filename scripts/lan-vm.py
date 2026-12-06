@@ -286,8 +286,8 @@ if __name__ == "__main__":
     elif action == "fastnet-defaults":
         guest.run("""
 apk info -v | grep -Fx 'fastnet-0.8.10-r4'
-apk info -v | grep -Fx 'luci-app-quickstart-0.12.10-r3'
-apk info -v | grep -Fx 'prowrt-snmp-discovery-1.0.0-r1'
+apk info -v | grep -Fx 'luci-app-quickstart-0.12.10-r4'
+apk info -v | grep -Fx 'prowrt-snmp-discovery-1.0.0-r2'
 /etc/init.d/fastnet status | grep -Fx running
 test "$(uci -q get lingjing_snmp.main.enabled)" = 0
 test -z "$(uci -q get firewall.fastnet || true)"

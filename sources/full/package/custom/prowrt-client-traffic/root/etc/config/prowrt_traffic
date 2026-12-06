@@ -1,0 +1,6 @@
+config traffic 'main'
+	option enabled '1'
+	list interface 'lan'
+	option buffer_profile 'auto'
+# Optional client_network and excluded_network lists accept IPv4 CIDR.
+# Interface scopes are resolved by netifd; local router addresses are excluded.

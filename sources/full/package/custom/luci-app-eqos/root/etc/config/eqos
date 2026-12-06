@@ -2,6 +2,9 @@
 config eqos 'config'
 	option enabled      0
 	option mode         'software'
+	option per_ip_default '0'
+	option sw_interface 'lan'
+	option bypass_private '1'
 	option download     100
 	option upload       20
 	option nss_interface ''

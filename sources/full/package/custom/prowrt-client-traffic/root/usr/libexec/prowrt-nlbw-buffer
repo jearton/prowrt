@@ -1,0 +1,10 @@
+#!/usr/bin/lua
+-- Called by nlbwmon init; applies only the chosen receive-buffer budget.
+local fs=require 'nixio.fs';local c=require('luci.model.uci').cursor()
+local profile=c:get('prowrt_traffic','main','buffer_profile') or 'auto'
+local memory=tonumber((fs.readfile('/proc/meminfo') or ''):match('MemTotal:%s*(%d+)'))
+local size=require('luci.prowrt_traffic').buffer(assert(memory,'RAM unavailable'),profile,arg[1])
+local ceiling=tonumber(fs.readfile('/proc/sys/net/core/rmem_max') or '')
+assert(ceiling,'Receive ceiling unavailable')
+if size>ceiling then assert(fs.writefile('/proc/sys/net/core/rmem_max',tostring(size*2)),'Unable to raise receive ceiling') end
+print(string.format('%.0f',size))

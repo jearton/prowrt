@@ -1,7 +1,7 @@
 #!/bin/sh /etc/rc.common
 # Copyright (C) 2006 OpenWrt.org
 
-START=50
+START=95
 USE_PROCD=1
 MAIN_CFG=config
 
@@ -44,6 +44,13 @@ start_service() {
 	config_get_bool enabled "$MAIN_CFG" "enabled" "0"
 	[ "$enabled" -eq "1" ] || return 1
 
+	local per_ip_default
+	config_get_bool per_ip_default "$MAIN_CFG" "per_ip_default" "0"
+	if [ "$per_ip_default" = 1 ] && [ "$(uci -q get eqos.$MAIN_CFG.mode)" = software ]; then
+		/usr/libexec/prowrt-eqos start
+		return $?
+	fi
+
 	local mode download upload nss_interface nss_qdisc_opts
 	config_get mode "$MAIN_CFG" "mode" "software"
 	config_get download "$MAIN_CFG" "download"
@@ -51,18 +58,30 @@ start_service() {
 	config_get nss_interface "$MAIN_CFG" "nss_interface"
 	config_get nss_qdisc_opts "$MAIN_CFG" "nss_qdisc_opts"
 
+	if [ -f /var/run/prowrt-eqos/owned ]; then /usr/libexec/prowrt-eqos stop || return 1; fi
 	eqos start "$mode" "$download" "$upload" "$nss_interface" "$nss_qdisc_opts" || return 1
 
 	[ "$mode" = "software" ] && config_foreach parse_device "device"
 }
 
 stop_service() {
+	if [ -f /var/run/prowrt-eqos/owned ]; then /usr/libexec/prowrt-eqos stop; return $?; fi
+	[ "$(uci -q get eqos.config.per_ip_default)" = 1 ] && return 0
 	eqos stop
 }
 
 reload_service() {
-	stop
-	start
+ config_load eqos
+ find_main_cfg
+ local enabled managed
+ config_get_bool enabled "$MAIN_CFG" enabled 0
+ config_get_bool managed "$MAIN_CFG" per_ip_default 0
+ if [ "$enabled" = 1 ] && [ "$managed" = 1 ]; then
+  start_service
+ else
+  stop_service || return 1
+  start_service
+ fi
 }
 
 service_triggers() {
