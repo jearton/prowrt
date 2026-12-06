@@ -96,6 +96,7 @@ function M.response(body)
     if value and cursor:get('quickstart','main','snmp_discovery')=='1' then
         value=require('luci.lingjing_quickstart_snmp').merge(value)
     end
+    value=require('luci.prowrt_traffic').merge(value)
     return json.stringify(value or {success=-1000,error=err})
 end
 return M

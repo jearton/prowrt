@@ -112,6 +112,15 @@ jobs:
         run: python3 scripts/check-uhttpd.py "$RUNNER_TEMP/uhttpd-check"
       - name: Check nlbwmon routed host fallback
         run: python3 scripts/check-nlbwmon.py "$RUNNER_TEMP/nlbwmon-check"
+      - name: Check shared client rates and generic per-IP policy
+        run: |
+          lua5.1 tests/client-traffic/rates.lua .
+          lua5.1 tests/eqos/policy.lua .
+          node tests/client-traffic/sort.cjs
+          find sources/full/package/custom/prowrt-client-traffic/root sources/full/package/custom/luci-app-eqos/root -type f -name '*.lua' -exec luac5.1 -p {} +
+          sh -n sources/full/package/custom/luci-app-eqos/root/usr/libexec/prowrt-eqos sources/full/package/custom/luci-app-eqos/root/etc/init.d/eqos sources/full/package/custom/prowrt-client-traffic/root/etc/init.d/prowrt-traffic
+          node --check sources/full/package/custom/luci-app-eqos/htdocs/luci-static/resources/view/eqos.js
+          node --check sources/full/package/custom/prowrt-client-traffic/htdocs/luci-static/resources/view/prowrt-traffic.js
       - name: Check QuickStart device discovery compatibility
         run: |
           lua5.1 tests/check-quickstart-devices.lua packages/quickstart-devices/devices.lua
@@ -159,3 +168,17 @@ jobs:
           set -euo pipefail
           test -c /dev/net/tun
           python3 scripts/check-tailscale-technitium-live.py | tee "$RUNNER_TEMP/tailscale-technitium-live.json"
+
+  eqos-kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check independent IPv4 ceilings in isolated namespaces
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy --no-install-recommends lua5.1 iproute2 iperf3
+          sudo modprobe ifb
+          sudo python3 scripts/check-eqos-kernel.py

@@ -15,8 +15,9 @@
    if(!native.hidden)native.hidden=true;
    label.style.whiteSpace='normal';label.style.fontSize='13px';
    const detail=summary?.snmpEnabled ? `本地 ${summary.localCount}，SNMP ${summary.snmpCount}${summary.ready?'':'，采集未就绪'}` : `本地 ${summary?.localCount ?? 0}`;
-   const text=summary ? `已发现 ${summary.total} 台设备（${detail}）` : error?'设备数量读取失败':'正在读取已发现设备数量…';
+   const text=summary ? `已发现 ${summary.total} 台设备` : error?'设备数量读取失败':'正在读取已发现设备数量…';
    if(label.textContent!==text)label.textContent=text;
+   label.title=detail;
   }
  }
  async function update(){

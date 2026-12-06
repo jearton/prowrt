@@ -1,0 +1,31 @@
+#!/usr/bin/lua
+local fs=require 'nixio.fs';local json=require 'luci.jsonc';local nixio=require 'nixio'
+local util=require 'luci.util';local M=require 'luci.prowrt_traffic'
+local dir='/tmp/prowrt-traffic';fs.mkdirr(dir);fs.chmod(dir,'700')
+local history={};local lastError
+while true do
+ local cursor=require('luci.model.uci').cursor();local c=cursor:get_all('prowrt_traffic','main') or {}
+ local pipe=io.popen('/usr/bin/timeout 4 /usr/sbin/nlbw -c json -g ip 2>/dev/null')
+ local body=pipe and pipe:read(2097153);local ok=pipe and pipe:close()
+ local mono=tonumber((fs.readfile('/proc/uptime') or ''):match('^([%d.]+)'))
+ local good,snapshot=pcall(function()
+  assert(c.enabled=='1','Sampling disabled')
+  local addresses={};local dump=util.ubus('network.interface','dump',{}) or {}
+  for _,s in ipairs(dump.interface or {})do for _,a in ipairs(s['ipv4-address'] or {})do addresses[#addresses+1]=a.address end end
+  local scope=M.scope(c,function(name)return util.ubus('network.interface.'..name,'status',{})end,addresses)
+  assert(#scope.nets>0,'No client scope available')
+  return M.snapshot(body and #body<=2097152 and json.parse(body),mono,os.time(),scope)
+ end)
+ if good and ok and mono then
+  local previous=history[#history]
+  if previous and (previous.signature~=snapshot.signature or mono-previous.mono>15 or mono<=previous.mono) then history={} end
+  history[#history+1]=snapshot;while #history>7 do table.remove(history,1) end
+  local cache=M.rates(history);local tmp=dir..'/rates.json.new'
+  if cache and fs.writefile(tmp,json.stringify(cache)) then fs.chmod(tmp,'600');fs.rename(tmp,dir..'/rates.json') end
+  lastError=nil
+ else
+  history={}
+  if not lastError then nixio.syslog('err','prowrt-traffic: snapshot failed; rates expire after 15 seconds');lastError=true end
+ end
+ nixio.nanosleep(5)
+end

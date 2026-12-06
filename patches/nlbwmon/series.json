@@ -1,6 +1,6 @@
 {
   "source_commit": "29236be687927b0c81ee6e2642e7caa8787c4ad3",
-  "backend_release": "3",
+  "backend_release": "4",
   "luci_release": "3",
   "recipe_sha256": "92b516473733bf04ff51c04807f789b47a567ab49173e7a80767b94e808725bb",
   "luci_recipe_sha256": "d3022d6b3e191f2b46f074924bcf3b85ab10c7f35a066a0b2d5ac461a9dacdbd",
@@ -13,5 +13,6 @@
   "patches_sha256": {
     "100-ip-fallback.patch": "ace5f4bb8797f1cbb0f0e494052ade7f67f9c761a13aab2df52cfecd509a5c2d",
     "luci-ip-hosts.patch": "59f8d55360e23c06484c0c4a5620002929f2f6e430e56c8fe781439698dc1395"
-  }
+  },
+  "init_sha256": "c0db7e06ed75b857d777f9900d8e2740f8ca94b0ec80f409832cc2bf28e4ff90"
 }
