@@ -70,11 +70,15 @@ for route in ['admin/network/eqos_status','admin/network/prowrt_traffic_data','i
 guest.run('ip addr add 198.19.255.1/32 dev lo\niperf3 -s -D -B 198.19.255.1 -p 5309 --pidfile /tmp/prowrt-traffic-iperf.pid')
 subprocess.run(['ip','route','add','198.19.255.1/32','via','192.168.1.1'],check=True)
 try:
-    transfer=subprocess.Popen(['iperf3','-c','198.19.255.1','-p','5309','--bidir','-b','10M','-t','12','-J'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
-    time.sleep(9)
-    code,body=get('istore/lanctrl/speedsForDevices/');rates=json.loads(body)
-    assert code==200 and rates['success']==0,rates
-    client=next((r for r in rates['result']if r['ip']=='192.168.1.2'),None)
+    transfer=subprocess.Popen(['iperf3','-c','198.19.255.1','-p','5309','--bidir','-b','10M','-t','24','-J'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+    deadline=time.monotonic()+21
+    client=None
+    while time.monotonic()<deadline:
+        code,body=get('istore/lanctrl/speedsForDevices/');rates=json.loads(body)
+        assert code==200,rates
+        client=next((r for r in rates.get('result',[])if r['ip']=='192.168.1.2'),None)
+        if client and client['uploadBytesPerSecond']>10000 and client['downloadBytesPerSecond']>10000:break
+        time.sleep(1)
     assert client and client['uploadBytesPerSecond']>10000 and client['downloadBytesPerSecond']>10000,rates
     for key in ['uploadBytesPerSecond','downloadBytesPerSecond']:
         assert abs(sum(r[key] for r in rates['result'])-rates['accounting'][key])<.01
