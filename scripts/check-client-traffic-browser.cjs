@@ -27,9 +27,18 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE);
   assert(!(await page.locator('body').innerText()).includes('家长控制'));
   await page.goto(base+'/cgi-bin/luci/admin/quickstart/devicemanagement');
   // The native full-list API and polling must render the patched table controls.
-  await page.getByRole('button',{name:/上传/}).first().waitFor({timeout:20000});
-  await page.getByRole('button',{name:/上传/}).first().click();
-  await page.getByRole('button',{name:/下载/}).first().click();
+  const upload=page.locator('button[data-prowrt-traffic-sort=uploadSpeedStr]');
+  const download=page.locator('button[data-prowrt-traffic-sort=downloadSpeedStr]');
+  try {
+   await upload.waitFor({timeout:20000});
+   assert.match(await upload.innerText(),/上传|Upload/i);
+   assert.match(await download.innerText(),/下载|Download/i);
+   await upload.click();await download.click();
+   await page.locator('#prowrt-traffic-status').waitFor({timeout:15000});
+  } catch(error) {
+   console.error(JSON.stringify({url:page.url(),buttons:await page.getByRole('button').allTextContents(),body:(await page.locator('body').innerText()).slice(0,4000)}));
+   throw error;
+  }
   assert((await page.locator('body').innerText()).includes('原生流量统计') || (await page.locator('body').innerText()).includes('流量采样'));
   const response=await context.request.get(base+'/cgi-bin/luci/admin/network/eqos_status');
   assert(response.ok());const status=await response.json();assert.equal(status.enabled,false);
